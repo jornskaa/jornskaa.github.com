@@ -62,6 +62,19 @@
   }
 }
 </script>
+<script>
+// Seasonal themes follow the visitor's local calendar, without changing the content.
+function seasonForDate(date) {
+  const m = date.getMonth() + 1, d = date.getDate();
+  if ((m === 11 && d >= 20) || (m === 12 && d <= 26)) return 'christmas';
+  if ((m === 12 && d >= 27) || (m === 1 && d <= 2)) return 'newyear';
+  if (m <= 2) return 'winter';
+  if (m <= 5) return 'spring';
+  if (m <= 8) return 'summer';
+  return 'autumn';
+}
+document.documentElement.dataset.season = seasonForDate(new Date());
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,900;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
@@ -74,11 +87,17 @@
     --muted:#5C6E7A;
     --muted-dark:#93A6B3;
     --bone:#EFE3C8;      /* varm kontrast */
+    --season-glow:rgba(239,227,200,.055);
     --seis-red:#C2402F;  /* seismisk positiv amplitude */
     --seis-blue:#2D5DB0; /* seismisk negativ amplitude */
     --rule:#CBD5DB;
     --f:"Schibsted Grotesk", system-ui, sans-serif;
   }
+  :root[data-season="newyear"]{--room:#151B2C;--film:#EEF0F6;--bone:#F5E5AD;--season-glow:rgba(244,215,115,.13)}
+  :root[data-season="winter"]{--room:#102634;--film:#EAF1F6;--bone:#D8ECF4;--season-glow:rgba(110,159,230,.14)}
+  :root[data-season="spring"]{--room:#142C2B;--film:#EEF3ED;--bone:#DDEBCB;--season-glow:rgba(145,194,141,.15)}
+  :root[data-season="summer"]{--room:#172E39;--film:#F5F2E9;--bone:#FCE3AB;--season-glow:rgba(244,196,92,.13)}
+  :root[data-season="autumn"]{--room:#29201E;--film:#F3EDE7;--bone:#F0D0B7;--season-glow:rgba(222,151,104,.15)}
   *{box-sizing:border-box}
   html[data-lang="no"] [lang="en"], html[data-lang="en"] [lang="no"]{display:none !important}
   html{scroll-behavior:smooth}
@@ -92,7 +111,7 @@
   p{margin:0}
 
   /* ---------- HERO ---------- */
-  .hero{background:var(--room);color:#E6EDF1;position:relative;overflow:hidden}
+  .hero{background:radial-gradient(ellipse at 88% 0%,var(--season-glow),transparent 60%),var(--room);color:#E6EDF1;position:relative;overflow:hidden}
   .topbar{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;position:relative;z-index:2}
   .mark{font-weight:700;letter-spacing:-.01em;text-decoration:none}
   .nav{display:flex;gap:1.6rem;align-items:center;font-size:.95rem}
@@ -212,9 +231,9 @@
   footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid #23374A;font-size:.88rem;color:var(--muted-dark);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 
-  /* ---------- julepynt og dekor ---------- */
-  html:not(.xmas) .xmas-only{display:none !important}
-  #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  /* ---------- sesongpynt og dekor ---------- */
+  html:not([data-season="christmas"]) .xmas-only,html[data-season="christmas"] .non-xmas-only,html:not([data-season="newyear"]) .newyear-only{display:none !important}
+  #season-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
   .pwrap{position:relative;flex:none;display:inline-block}
   .has-deco{position:relative;overflow:hidden}
   .has-deco > .wrap{position:relative;z-index:1}
@@ -294,7 +313,7 @@
 </svg>
 
 <header class="hero">
-  <canvas id="snow" class="xmas-only" aria-hidden="true"></canvas>
+  <canvas id="season-particles" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="topbar">
       <a class="mark" href="#">Jørn Skaarud Karlsen</a>
@@ -617,13 +636,14 @@
     <h2 lang="en">Looking for an experienced technical lead, architect or advisor?</h2>
     <p class="sub" lang="no">Jeg søker en fast rolle innen utvikling med bredere ansvar, teknisk ledelse, arkitektur eller produktarbeid. Også åpen for selvstendige oppdrag fra mars 2027. Oslo.</p>
     <p class="sub" lang="en">I am looking for a permanent role in software development with broader responsibilities, technical leadership, architecture or product work. Also open to independent assignments from March 2027. Based in Oslo.</p>
-    <p class="sign" lang="no">Jeg tar gjerne en kakao eller gløgg og en prat – Jørn</p><p class="sign" lang="en">Happy to share a hot chocolate or mulled wine and a chat – Jørn</p>
+    <p class="sign xmas-only" lang="no">Jeg tar gjerne en kakao eller gløgg og en prat – Jørn</p><p class="sign xmas-only" lang="en">Happy to share a hot chocolate or mulled wine and a chat – Jørn</p>
+    <p class="sign non-xmas-only" lang="no">Jeg tar gjerne en kaffe og en prat – Jørn</p><p class="sign non-xmas-only" lang="en">Happy to share a coffee and a chat – Jørn</p>
     <div class="actions">
       <a class="btn" href="mailto:jornskaa@gmail.com"><span lang="no">Send meg en e-post</span><span lang="en">Send me an email</span></a>
       <span class="mail">jornskaa@gmail.com</span>
       <a class="btn ghost" href="https://www.linkedin.com/in/j%C3%B8rn-skaarud-karlsen/" rel="me noopener" target="_blank">LinkedIn</a>
     </div>
-    <footer><span>© 2026 Jørn Skaarud Karlsen<span class="xmas-only" lang="no"> · God jul!</span><span class="xmas-only" lang="en"> · Merry Christmas!</span></span></footer>
+    <footer><span>© <span id="copyright-year">2026</span> Jørn Skaarud Karlsen<span class="xmas-only" lang="no"> · God jul!</span><span class="xmas-only" lang="en"> · Merry Christmas!</span><span class="newyear-only" lang="no"> · Godt nytt år!</span><span class="newyear-only" lang="en"> · Happy New Year!</span></span></footer>
   </div>
 </section>
 
@@ -639,28 +659,70 @@ const setLang = l => {
 document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
 try { const s = localStorage.getItem('lang'); if (s) setLang(s); else if (!/^(nb|nn|no)/i.test(navigator.language)) setLang('en'); } catch {}
 
-/* ---------- sesong, snø og parallakse ---------- */
+/* ---------- sesong, diskrete partikler og parallakse ---------- */
 (() => {
-  const d = new Date(), m = d.getMonth() + 1, day = d.getDate();
-  const xmas = (m === 11 && day >= 20) || m === 12 || (m === 1 && day <= 10);
-  if (xmas) document.documentElement.classList.add('xmas');
+  const season = document.documentElement.dataset.season || seasonForDate(new Date());
+  document.getElementById('copyright-year').textContent = new Date().getFullYear();
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--room').trim();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const sc = document.getElementById('snow');
-  if (xmas && sc && !still) {
-    const c = sc.getContext('2d'); let W = 0, H = 0, flakes = [];
-    const size = () => { const r = sc.getBoundingClientRect(); W = sc.width = r.width; H = sc.height = r.height;
-      flakes = Array.from({length: Math.round(W * H / 14000)}, () => ({x: Math.random() * W, y: Math.random() * H,
-        r: .6 + Math.random() * 2, v: .25 + Math.random() * .6, p: Math.random() * 6.28})); };
-    size(); addEventListener('resize', size);
-    let on = true; new IntersectionObserver(e => on = e[0].isIntersecting).observe(sc);
-    const tick = () => {
-      if (on) { c.clearRect(0, 0, W, H); c.fillStyle = 'rgba(239,227,200,.75)';
-        for (const f of flakes) { f.y += f.v; f.p += .01; f.x += Math.sin(f.p) * .3;
-          if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
-          c.beginPath(); c.arc(f.x, f.y, f.r, 0, 6.283); c.fill(); } }
-      requestAnimationFrame(tick); };
-    tick();
+  const sc = document.getElementById('season-particles');
+  const c = sc && sc.getContext('2d');
+  if (c) {
+    const palette = {
+      christmas: ['#EFE3C8','#E6EDF1'], newyear: ['#F5E5AD','#9CAFE8','#E6EDF1'],
+      winter: ['#D8ECF4','#B1D3E8'], spring: ['#A9D59D','#DDEBCB'],
+      summer: ['#FCE3AB','#BFD8DE'], autumn: ['#E4AD75','#D9876F','#F0D0B7']
+    }[season];
+    const leaf = season === 'spring' || season === 'autumn';
+    const spark = season === 'newyear';
+    const snow = season === 'christmas' || season === 'winter';
+    let W = 0, H = 0, particles = [], raf = 0, visible = true, last = 0;
+    function paint(dt = 0) {
+      c.clearRect(0, 0, W, H);
+      for (const p of particles) {
+        p.phase += dt * .012;
+        p.x += Math.sin(p.phase) * .24 * dt;
+        p.y += (season === 'summer' ? -.15 : p.speed) * dt;
+        if (p.y > H + 8) p.y = -8;
+        if (p.y < -8) p.y = H + 8;
+        if (p.x > W + 8) p.x = -8;
+        if (p.x < -8) p.x = W + 8;
+        c.save(); c.translate(p.x,p.y); c.fillStyle = c.strokeStyle = p.color;
+        c.globalAlpha = spark ? .20 + .30 * (.5 + .5 * Math.sin(p.phase)) : snow ? .38 : .28;
+        c.beginPath();
+        if (spark) {
+          c.moveTo(-p.r*1.6,0); c.lineTo(p.r*1.6,0); c.moveTo(0,-p.r*1.6); c.lineTo(0,p.r*1.6);
+          c.lineWidth = .9; c.stroke();
+        } else if (leaf && p.r > 1.4) {
+          c.rotate(p.phase); c.moveTo(-p.r,0); c.quadraticCurveTo(0,-p.r*1.3,p.r*1.5,0); c.quadraticCurveTo(0,p.r*1.3,-p.r,0); c.closePath(); c.fill();
+        } else {
+          c.arc(0,0,p.r,0,Math.PI*2); c.fill();
+        }
+        c.restore();
+      }
+    }
+    function size() {
+      const r = sc.getBoundingClientRect();
+      W = r.width; H = r.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sc.width = Math.round(W*dpr); sc.height = Math.round(H*dpr); c.setTransform(dpr,0,0,dpr,0,0);
+      particles = Array.from({length:Math.min(65,Math.max(12,Math.round(W*H/19000)))}, () => ({
+        x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*1.9,speed:.18+Math.random()*.46,
+        phase:Math.random()*Math.PI*2,color:palette[Math.floor(Math.random()*palette.length)]
+      }));
+      paint();
+    }
+    function tick(now) {
+      raf = 0;
+      if (!visible || document.hidden || still) { last = 0; return; }
+      paint(last ? Math.min(2.5,(now-last)/16.67) : 0); last = now;
+      raf = requestAnimationFrame(tick);
+    }
+    function resume() { if (!raf && visible && !document.hidden && !still) { last = 0; raf = requestAnimationFrame(tick); } }
+    size(); addEventListener('resize',size);
+    if ('ResizeObserver' in window) new ResizeObserver(size).observe(sc.parentElement);
+    if ('IntersectionObserver' in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; resume(); }).observe(sc);
+    document.addEventListener('visibilitychange',resume); resume();
   }
 
   const decos = [...document.querySelectorAll('.deco')];
