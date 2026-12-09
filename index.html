@@ -747,12 +747,12 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
         <p class="sub" lang="en"><strong>An extensible storage format for large spatial datasets.</strong> Starting with volumetric data, I am now prototyping support for other data types:</p>
         <ul class="facts" lang="no"><li>3D- og 4D-volumer</li><li>Gaussian splats</li><li>LiDAR og punktskyer</li><li>Avstandsfelt</li><li>Strømmede og animerte 3D-modeller (meshes)</li></ul>
         <ul class="facts" lang="en"><li>3D and 4D volumes</li><li>Gaussian splats</li><li>LiDAR and point clouds</li><li>Distance fields</li><li>Streamed and animated 3D models (meshes)</li></ul>
-        <p class="sub" lang="no">Komprimering, integritetskontroll, kryptering og strømming fra disk eller skyen. Versjonerte oppdateringer gjør at data kan leses konsistent, også mens nye data skrives. Direkte visualisering fra lagring, med mål om blandede scener større enn GPU-minnet.</p>
-        <p class="sub" lang="en">Compression, integrity checks, encryption and streaming from disk or cloud. Versioned updates ensure consistent reads even while new data is being written. Visualization directly from storage, with the goal of mixed scenes larger than GPU memory.</p>
+        <p class="sub" lang="no">Komprimering, integritetskontroll, kryptering og strømming fra disk eller skyen. Versjonerte oppdateringer gjør at data kan leses konsistent, også mens nye data skrives. Direkte visualisering fra lagring, med mål om blandede scener som er større enn minnet på skjermkortet.</p>
+        <p class="sub" lang="en">Compression, integrity checks, encryption and streaming from disk or cloud. Versioned updates ensure consistent reads even while new data is being written. Visualization directly from storage, with the goal of mixed scenes larger than the graphics card's memory.</p>
       </div>
       <figure class="pipe-wrap">
       <svg class="pipe" viewBox="0 20 640 190" role="img" aria-labelledby="pipeT">
-        <title id="pipeT">Dataflyt: komprimert og kryptert lagring, cache og visualisering på GPU</title>
+        <title id="pipeT">Dataflyt: komprimert og kryptert lagring, cache og visualisering på skjermkort</title>
         <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5C6E7A"/></marker></defs>
         <g transform="translate(20,40)">
           <rect width="170" height="150" rx="12" fill="#13212C"/>
@@ -779,7 +779,7 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
             <path d="M-42-13 0 8 0 51-42 30Z" fill="#29425A"/>
             <path d="M0 8 42-13 42 30 0 51Z" fill="#93A6B3"/>
           </g>
-          <text x="18" y="124" fill="#EDF1F3" font-size="15" font-weight="700">GPU</text>
+          <text x="18" y="124" fill="#EDF1F3" font-size="15" font-weight="700" lang="no">Skjermkort</text><text x="18" y="124" fill="#EDF1F3" font-size="15" font-weight="700" lang="en">Graphics card</text>
           <text x="18" y="141" fill="#93A6B3" font-size="12" lang="no">visualisering</text><text x="18" y="141" fill="#93A6B3" font-size="12" lang="en">visualization</text>
         </g>
 
