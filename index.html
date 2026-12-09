@@ -157,21 +157,28 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
   .hero-contact{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;margin-top:1.25rem;font-size:.98rem;color:var(--bone)}
   .hero-contact a{font-weight:500;overflow-wrap:anywhere}
   .hero-contact a:hover{color:#fff}
-  /* En liten julehilsen fra Bamse, Tassen og Småen. */
-  .sleigh{position:absolute;left:0;top:0;width:clamp(120px,16vw,220px);z-index:1;pointer-events:none;
-    transform:translateX(-100%);opacity:0;animation:sleighfly 40s linear infinite;animation-delay:2.5s}
-  .sleigh .bob{animation:sleighbob 1.6s ease-in-out infinite}
-  .sleigh svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
-  .sleigh .trail{animation:sleightrail .8s ease-in-out infinite alternate}
-  @keyframes sleighfly{
+  /* En liten sesonghilsen fra Bamse, Tassen og Småen. */
+  .season-flight{position:absolute;left:0;top:0;width:clamp(120px,16vw,220px);z-index:1;pointer-events:none;
+    transform:translateX(-100%);opacity:0;animation:seasonfly 40s linear infinite;animation-delay:2.5s}
+  .season-flight .bob{animation:flightbob 1.6s ease-in-out infinite}
+  .season-flight svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+  .season-flight .trail{animation:flighttrail .8s ease-in-out infinite alternate}
+  .season-flight [data-flight]{display:none}
+  html[data-season="christmas"] .season-flight [data-flight="christmas"],
+  html[data-season="newyear"] .season-flight [data-flight="newyear"],
+  html[data-season="winter"] .season-flight [data-flight="winter"],
+  html[data-season="spring"] .season-flight [data-flight="spring"],
+  html[data-season="summer"] .season-flight [data-flight="summer"],
+  html[data-season="autumn"] .season-flight [data-flight="autumn"]{display:inline}
+  @keyframes seasonfly{
     0%{transform:translate(28vw,70px) rotate(-4deg);opacity:0}
     3%{opacity:1}
     19%{transform:translate(72vw,-15px) rotate(-8deg)}
     27%{transform:translate(110vw,-70px) rotate(-10deg);opacity:0}
     100%{transform:translate(110vw,-70px) rotate(-10deg);opacity:0}}
-  @keyframes sleighbob{50%{transform:translateY(-8px)}}
-  @keyframes sleightrail{to{opacity:.35}}
-  @media (prefers-reduced-motion:reduce){.sleigh{display:none}}
+  @keyframes flightbob{50%{transform:translateY(-8px)}}
+  @keyframes flighttrail{to{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.season-flight{display:none;animation:none}.season-flight .bob,.season-flight .trail{animation:none}}
 
   /* ---------- LYSE SEKSJONER ---------- */
   .light section{padding:clamp(2.75rem,6vw,5rem) 0}
@@ -352,8 +359,18 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
 
 <header class="hero">
   <canvas id="season-particles" aria-hidden="true"></canvas>
-  <div class="sleigh xmas-only" aria-hidden="true"><div class="bob">
+  <div class="season-flight" aria-hidden="true"><div class="bob">
     <svg viewBox="0 0 260 120" focusable="false">
+      <defs>
+        <g id="flight-crew">
+          <use href="#rat" transform="translate(120 47) scale(.3)" style="--fur:#F4F1EA;--shade:#E6E1D7;--belly:#FFFFFF;--eye:#C0262D"/>
+          <use href="#rat" transform="translate(152 45) scale(.38)" style="--fur:#B58A63;--shade:#A27852;--belly:#D3B391"/>
+          <use href="#rat" transform="translate(188 42) scale(.46)" style="--fur:#5E4030;--shade:#4E3426;--belly:#7A5945;--ear:#C98A82"/>
+        </g>
+        <path id="flight-star" d="M0-6 1.8-1.8 6 0 1.8 1.8 0 6-1.8 1.8-6 0-1.8-1.8Z" fill="currentColor"/>
+      </defs>
+      <!-- Jul: en klassisk juleslede. -->
+      <g data-flight="christmas">
       <g class="trail" fill="#EFE3C8">
         <path d="M18 70l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/>
         <circle cx="40" cy="58" r="2.2"/><circle cx="8" cy="52" r="1.6"/><circle cx="30" cy="86" r="1.8"/>
@@ -368,6 +385,57 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
       <path d="M110 66h96" stroke="#E9B949" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
       <path d="M100 100h126c10 0 16-6 18-14" fill="none" stroke="#E9B949" stroke-width="4" stroke-linecap="round"/>
       <path d="M124 92v8M206 92v8" stroke="#E9B949" stroke-width="3"/>
+      </g>
+      <!-- Nyttår: en liten stjerneskinnende fantasirakett. -->
+      <g data-flight="newyear">
+        <g class="trail" style="color:#F5D574"><use href="#flight-star" x="34" y="56"/><use href="#flight-star" x="58" y="34" transform="rotate(12 58 34)"/><circle cx="20" cy="79" r="2" fill="#A7B9ED"/><circle cx="65" cy="89" r="2.5" fill="#F5D574"/><circle cx="43" cy="91" r="1.5" fill="#E7EDF6"/></g>
+        <path d="M91 68 73 45 109 47 128 71M94 76 76 99 127 88" fill="#D69E42" stroke="#A97A32" stroke-width="1.4"/>
+        <path d="M80 71Q53 57 30 71Q53 85 80 79Z" fill="#E9B949" opacity=".7"/>
+        <path d="M96 59Q159 20 211 48L249 72Q213 99 109 93L87 80Z" fill="#5379B8" stroke="#A3B8DF" stroke-width="1.8"/>
+        <use href="#flight-crew" transform="translate(0 10)"/>
+        <path d="M99 69Q165 75 218 56L249 72Q213 99 109 93L87 80Z" fill="#DAE4F3" stroke="#8FA4C4" stroke-width="1.5"/>
+        <path d="M224 56 249 72 224 84Q232 70 224 56Z" fill="#C85B49"/>
+        <path d="M113 84H206" stroke="#5276AC" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="205" cy="78" r="3" fill="#F5D574"/>
+      </g>
+      <!-- Vinter: rotter på et treakebrett. -->
+      <g data-flight="winter">
+        <g class="trail" fill="#D9EDF9"><circle cx="35" cy="75" r="2.5"/><circle cx="55" cy="89" r="3"/><circle cx="13" cy="91" r="1.5"/><circle cx="77" cy="69" r="1.8"/><path d="M28 98l18-4M55 105l25-8" stroke="#C4DFF0" stroke-width="2" stroke-linecap="round"/></g>
+        <use href="#flight-crew" transform="translate(0 5)"/>
+        <path d="M96 59Q188 65 221 56L233 67Q223 78 103 81Z" fill="#C29866" stroke="#835B3D" stroke-width="1.8"/>
+        <path d="M109 66 222 64M119 73 217 71" stroke="#E6C69B" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M105 88H215Q236 88 239 72M119 81V88M206 77V88" fill="none" stroke="#CBDCE5" stroke-width="4" stroke-linecap="round"/>
+        <path d="M106 88H215Q236 88 239 72" fill="none" stroke="#566B80" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+      <!-- Vår: en luftballong med en flettet kurv. -->
+      <g data-flight="spring">
+        <g class="trail" fill="#C7DDBB"><path d="M32 73Q49 52 57 69Q42 82 32 73Z"/><path d="M66 42Q73 25 88 39Q76 52 66 42Z"/><circle cx="58" cy="93" r="2"/></g>
+        <path d="M95 40C95 8 121 2 151 2S207 8 207 40Q204 60 167 75H135Q99 58 95 40Z" fill="#E9C0A7" stroke="#BC866C" stroke-width="1.6"/>
+        <path d="M151 2C106 5 116 58 136 75H151Z" fill="#D77E79"/><path d="M151 2C196 5 186 58 166 75H151Z" fill="#86B9B0"/>
+        <path d="M151 3V74M136 75 121 91M166 75 181 91" fill="none" stroke="#927659" stroke-width="1.8"/>
+        <use href="#flight-crew" transform="translate(38 52) scale(.72)"/>
+        <path d="M103 92H192L184 116H111Z" fill="#B98C58" stroke="#775334" stroke-width="1.5"/>
+        <path d="M110 100H187M111 108H185M121 94V113M138 94V115M155 94V115M172 94V113" stroke="#E7C69A" stroke-width="1.5"/>
+      </g>
+      <!-- Sommer: en liten seilbåt med bølger. -->
+      <g data-flight="summer">
+        <path d="M158 8V89" stroke="#B98D5F" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M152 12 105 64H152Z" fill="#F7E3AD" stroke="#D3B97E" stroke-width="1.1"/>
+        <path d="M163 19 210 64H163Z" fill="#72A9C7" stroke="#527F9B" stroke-width="1.1"/>
+        <path d="M158 8l21 6-21 7Z" fill="#CE6756"/>
+        <use href="#flight-crew" transform="translate(0 32)"/>
+        <path d="M87 83H238L218 103H112Z" fill="#D77C50" stroke="#AD6542" stroke-width="1.6"/>
+        <path d="M104 90H229" stroke="#F5E4C3" stroke-width="3"/>
+        <g class="trail" stroke="#8EC7D6" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M25 104q12-7 24 0t24 0M77 109q12-7 24 0t24 0M147 112q12-7 24 0t24 0M213 108q12-7 24 0"/></g>
+      </g>
+      <!-- Høst: et varmt, gyllent flyvende blad. -->
+      <g data-flight="autumn">
+        <g class="trail"><path d="M33 43Q49 25 60 42Q47 54 33 43Z" fill="#DFAB62"/><path d="M52 88Q69 63 82 83Q68 95 52 88Z" fill="#C76E48"/><path d="M16 69Q25 59 34 70L25 79Z" fill="#E7C27F"/></g>
+        <path d="M75 82Q135 24 237 53Q206 99 134 103Q96 100 75 82Z" fill="#BC6440" stroke="#E4AA64" stroke-width="1.8"/>
+        <path d="M79 82Q151 49 237 53Q202 81 134 90Q97 90 79 82Z" fill="#E7AD63"/>
+        <use href="#flight-crew" transform="translate(0 17)"/>
+        <path d="M75 82Q139 87 237 53M75 82 52 93M116 85l-15 12M149 79l-11 20M182 68l-2 19" fill="none" stroke="#A45A37" stroke-width="2" stroke-linecap="round"/>
+      </g>
     </svg>
   </div></div>
   <div class="wrap">
