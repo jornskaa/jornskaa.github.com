@@ -1,4 +1,15 @@
 <!doctype html>
+<!--
+          ╱╲
+         ╱  ╲
+        ╱____╲
+        ╲    ╱
+         ╲  ╱
+          ╲╱
+  Hello, curious human. Thanks for looking under the hood.
+  4A C3 B8 72 6E  (UTF-8 for Jørn)
+  A little HTML, CSS, SVG and JavaScript. No build step required.
+-->
 <html lang="no" data-lang="no">
 <head>
 <meta charset="utf-8">
@@ -271,7 +282,7 @@
               <linearGradient id="hero-volume-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D5DB0" stop-opacity=".35"/><stop offset="1" stop-color="#93A6B3" stop-opacity=".06"/></linearGradient>
               <linearGradient id="hero-slice-color" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E9FE6" stop-opacity=".42"/><stop offset="1" stop-color="#C2402F" stop-opacity=".20"/></linearGradient>
             </defs>
-            <!-- Isometrisk volumgitter, et snitt gjennom volumet og data som løses ut i punkter. -->
+            <!-- A tiny isometric world: screenX = x - y, screenY = (x + y) / 2 - z. No shader compiler needed. -->
             <g stroke-linejoin="round" stroke="#93A6B3" stroke-width="1.2">
               <path d="M99 12 166 45 99 78 32 45Z" fill="url(#hero-volume-top)"/>
               <path d="M32 45 99 78 99 152 32 119Z" fill="#192F42" fill-opacity=".72"/>
@@ -576,6 +587,8 @@
 </section>
 
 <script>
+// For those who open DevTools rather than just looking at the pixels.
+console.info('%cHello, fellow curious human. Thanks for exploring.', 'color:#6E9FE6;font-weight:600');
 /* ---------- språk ---------- */
 const setLang = l => {
   document.documentElement.dataset.lang = l; document.documentElement.lang = l;
