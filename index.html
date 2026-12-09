@@ -116,8 +116,7 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
 
   /* ---------- HERO ---------- */
   .hero{background:radial-gradient(ellipse at 88% 0%,var(--season-glow),transparent 60%),var(--room);color:#E6EDF1;position:relative;overflow:hidden}
-  .topbar{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;position:relative;z-index:2}
-  .mark{font-weight:700;letter-spacing:-.01em;text-decoration:none}
+  .topbar{display:flex;justify-content:flex-end;align-items:center;padding:1.4rem 0;position:relative;z-index:2}
   .nav{display:flex;gap:1.6rem;align-items:center;font-size:.95rem}
   .nav a{text-decoration:none;color:var(--muted-dark)}
   .nav a:hover{color:#fff}
@@ -440,7 +439,6 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
   </div></div>
   <div class="wrap">
     <div class="topbar">
-      <a class="mark" href="#">Jørn Skaarud Karlsen</a>
       <nav class="nav" aria-label="Hovedmeny">
         <a href="#erfaring"><span lang="no">Erfaring</span><span lang="en">Experience</span></a>
         <a href="#fagfelt"><span lang="no">Fagfelt</span><span lang="en">Domains</span></a>
