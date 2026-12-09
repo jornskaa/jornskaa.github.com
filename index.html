@@ -114,7 +114,9 @@
   .log{position:relative;margin-top:2.5rem;max-width:58rem}
   .log::before{content:"";position:absolute;left:7.5rem;top:.4rem;bottom:2.8rem;width:2px;background:var(--rule)}
   .log ol{list-style:none;margin:0;padding:0}
-  .log li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);padding:0 0 2.4rem}
+  .log ol>li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);padding:0 0 2.4rem}
+  .log .highlights{color:var(--muted);margin:.35rem 0 0;padding-left:1.15rem}
+  .log .highlights li{margin:.2rem 0}
   .log .yr{font-weight:700;font-variant-numeric:tabular-nums;padding-right:1.4rem;text-align:right;color:var(--muted);font-size:.98rem;line-height:1.9}
   .log .body{position:relative;padding-left:2rem}
   .log .body::before{content:"";position:absolute;left:-6px;top:.55rem;width:14px;height:14px;border-radius:50%;border:3px solid var(--film);background:var(--k,#8a9aa5)}
@@ -207,7 +209,7 @@
     .langs{border-left:0;margin-left:0;padding-left:0}
     .domains,.craft,.project{grid-template-columns:1fr}
     .log::before{left:4.6rem}
-    .log li{grid-template-columns:4.6rem minmax(0,1fr)}
+    .log ol>li{grid-template-columns:4.6rem minmax(0,1fr)}
     .log .yr{font-size:.85rem;padding-right:1rem}
     .log .yr .to{display:block}
   }
@@ -304,17 +306,15 @@
   <section class="has-deco">
     <svg class="deco xmas-only" data-speed="-0.10" style="right:6%;top:5rem;width:180px" viewBox="0 0 120 130" aria-hidden="true"><g stroke="#0F1D27" stroke-width=".5" stroke-linejoin="round"><g transform="translate(60.0 20)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(50.0 34)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(70.0 34)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(40.0 48)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(60.0 48)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(80.0 48)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(30.0 62)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(50.0 62)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(70.0 62)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(90.0 62)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(20.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(40.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(60.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(80.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(100.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(60 92)"><path d="M0 0l10 5-10 5-10-5z" fill="#C9A27A"/><path d="M-10 5l10 5v12l-10-5z" fill="#8A6A4A"/><path d="M10 5l-10 5v12l10-5z" fill="#6E5238"/></g></g><circle cx="50" cy="52" r="3" fill="#C2402F"/><circle cx="72" cy="66" r="3" fill="#E9B949"/><circle cx="44" cy="80" r="3" fill="#2D5DB0"/><circle cx="78" cy="94" r="3" fill="#C2402F"/><circle cx="60" cy="40" r="3" fill="#E9B949"/><path d="M60 4l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#E9B949" class="twinkle"/></svg>
     <div class="wrap">
-      <p class="statement" lang="no">Jeg har skrevet programvare i 20 år – innen medisinsk forskning og teknologi, olje og gass og nettbaserte tjenester. <span class="q">Fellesnevneren er krevende systemer: regulerte krav, store datamengder og ytelse som betyr noe.</span></p>
-      <p class="statement" lang="en">I have written software for 20 years – across medical research and technology, oil &amp; gas and online services. <span class="q">The common thread is demanding systems: regulatory requirements, large data and performance that matters.</span></p>
+      <p class="statement" lang="no">Jeg liker å gjøre ideer til løsninger som fungerer i praksis. <span class="q">Fellesnevneren i karrieren min er krevende systemer, store datamengder og programvarekvalitet.</span></p>
+      <p class="statement" lang="en">I enjoy turning ideas into practical solutions. <span class="q">The common thread in my career is demanding systems, large datasets and software quality.</span></p>
       <div class="story" lang="no">
-        <p>Jeg begynte å programmere da jeg var rundt 15 år, først med nettsider. Masteroppgaven min på Rikshospitalet i 2005 handlet om å legge 3D-bilder fra MR-skanneren rett inn i synsfeltet til kirurgen. Visualisering har siden vært en rød tråd i arbeidet mitt, fra medisinsk forskning via geodata til hjerteultralyd.</p>
-        <p>Jeg liker å ta utgangspunkt i en idé eller et problem, finne ut sammen med andre hva som faktisk trengs, og utvikle løsninger som fungerer i praksis. Det gir meg mye å dele kunnskap og hjelpe andre med å lykkes.</p>
-        <p>Fremover ønsker jeg å bruke mer av tiden min på faglig ledelse, arkitektur, produktarbeid og forbedring av måten team utvikler programvare på. Jeg er særlig interessert i hvordan KI kan hjelpe oss med å utforske ideer, gjøre dem til gode løsninger og verifisere resultatene. Samtidig er jeg åpen for roller utenfor det jeg tradisjonelt har jobbet med. Jeg ønsker en jobb der jeg kan lære nye ting, bidra til et godt arbeidsmiljø og trives både faglig og som menneske.</p>
+        <p>Jeg begynte å programmere da jeg var rundt 15 år, først med nettsider. Masteroppgaven på Rikshospitalet i 2005 handlet om utvidet virkelighet for MR-styrt kirurgi. Visualisering har siden vært en rød tråd.</p>
+        <p>Jeg vil fortsatt bidra i utviklingsarbeidet, gjerne med KI som verktøy, men i en bredere rolle med mer samarbeid, faglig retning og produktarbeid. Jeg er åpen for nye retninger og vil finne en jobb der jeg kan lære, bidra og trives både faglig og som menneske.</p>
       </div>
       <div class="story" lang="en">
-        <p>I started programming when I was around 15, initially building websites. My master's thesis at Rikshospitalet in 2005 was about placing 3D images from the MR scanner straight into the surgeon's field of view. Visualization has been a recurring theme throughout my career, from medical research and geospatial data to cardiac ultrasound.</p>
-        <p>I enjoy starting with an idea or a problem, working with others to understand what is really needed, and developing solutions that work in practice. I find it rewarding to share knowledge and help others succeed.</p>
-        <p>Looking ahead, I want to spend more of my time on technical leadership, architecture, product development and improving how teams build software. I am particularly interested in how AI can help us explore ideas, turn them into useful solutions and verify the results. I am also open to roles outside my traditional field. I want to find work where I can keep learning, contribute to a good working environment, and feel fulfilled both professionally and personally.</p>
+        <p>I started programming around age 15, building websites. My 2005 master's thesis at Rikshospitalet explored augmented reality for MRI-guided surgery. Visualization has been a recurring theme ever since.</p>
+        <p>I still want to contribute to software development, using AI where it helps, but as part of a broader role with more collaboration, technical direction and product work. I am open to new directions where I can learn, contribute and thrive professionally and personally.</p>
       </div>
 
     </div>
@@ -329,20 +329,20 @@
         <article class="domain">
           <div class="ramp ct" aria-hidden="true"></div>
           <h3 lang="no">Medisinsk teknologi</h3><h3 lang="en">Medical technology</h3>
-          <p lang="no">Programvare for leger og deres forskningsarbeid, blant annet en SoftSlice-funksjon, og utvikling av løsninger rettet mot klinisk bruk. Hos Setred har jeg jobbet med 3D-visning av CT, MR og ultralyd, inkludert sanntidsdata fra ultralydskannere. Jeg har også jobbet noe med registrering (innretting) av volumdata. Tidligere utvidet virkelighet for MR-styrt kirurgi på Rikshospitalet.</p>
-          <p lang="en">Software for doctors and their research, including a SoftSlice feature, as well as solutions intended for clinical use. At Setred I have worked on 3D visualization of CT, MRI and ultrasound, including live data from ultrasound scanners. I have also done some work on registration (alignment) of volumetric datasets. Earlier: augmented reality for MR-guided surgery at Rikshospitalet.</p>
+          <p lang="no">3D-visning av CT, MR og ultralyd for leger, forskning og løsninger rettet mot klinisk bruk. Blant annet SoftSlice, sanntidsdata fra ultralydskannere og noe registrering av volumdata.</p>
+          <p lang="en">3D visualization of CT, MRI and ultrasound for doctors, research and solutions intended for clinical use. Includes SoftSlice, live data from ultrasound scanners and some work on volumetric data registration.</p>
         </article>
         <article class="domain">
           <div class="ramp seis" aria-hidden="true"></div>
           <h3 lang="no">Olje og gass</h3><h3 lang="en">Oil &amp; gas</h3>
-          <p lang="no">Programvareprosjekter i energisektoren hos Kalkulo og Bluware, blant annet geodata, noe volumvisualisering og kode- og frontendforbedringer for Equinor. Hos Kalkulo bidro jeg også til et VR-prosjekt for en museumsutstilling på Fornebu. Jeg har jobbet med en DICOM-importør for OpenVDS.</p>
-          <p lang="en">Energy-sector software projects at Kalkulo and Bluware, including geospatial data, some volumetric visualization, and code and frontend improvements for Equinor. At Kalkulo I also contributed to a VR project for a museum exhibition at Fornebu. I have worked on a DICOM importer for OpenVDS.</p>
+          <p lang="no">Energiprosjekter hos Kalkulo og Bluware: geodata, noe volumvisualisering, kode- og frontendforbedringer for Equinor og en DICOM-importør for OpenVDS.</p>
+          <p lang="en">Energy-sector projects at Kalkulo and Bluware: geospatial data, some volumetric visualization, code and frontend improvements for Equinor, and work on a DICOM importer for OpenVDS.</p>
         </article>
         <article class="domain">
           <div class="ramp sys" aria-hidden="true"></div>
           <h3 lang="no">Systemutvikling</h3><h3 lang="en">Software engineering</h3>
-          <p lang="no">Backend og web: servere, betalingsløsninger og sanntidskommunikasjon, webløsninger og automatisert bygg og test i Azure. Jeg har også noe erfaring med innloggingsløsninger som BankID og Buypass.</p>
-          <p lang="en">Backend and web: servers, payment solutions and real-time communication, web solutions and automated build and test in Azure. I also have some experience with authentication solutions such as BankID and Buypass.</p>
+          <p lang="no">Backend, betalingsløsninger, sanntidskommunikasjon og web. Automatisert bygg og test i Azure, samt noe erfaring med BankID og Buypass.</p>
+          <p lang="en">Backend, payment systems, real-time communication and web. Automated builds and tests in Azure, plus some experience with BankID and Buypass.</p>
         </article>
       </div>
 
@@ -371,14 +371,14 @@
       <div class="craft">
         <div>
           <h3 lang="no">Kvalitet, dokumentasjon og sporbarhet</h3><h3 lang="en">Quality, documentation and traceability</h3>
-          <p lang="no">Jeg har jobbet med å forbedre kode og testdekning, knytte sammen krav, risikoer, kode og tester, og automatisere deler av dokumentasjonsarbeidet. Jeg har satt meg inn i relevante standarder og rammeverk som grunnlag for dette arbeidet.</p>
-          <p lang="en">I have worked on improving code and test coverage, linking requirements, risks, code and tests, and automating parts of the documentation process. I have studied relevant standards and frameworks to inform this work.</p>
+          <p lang="no">Forbedring av kode og testdekning, sporbarhet mellom krav, risiko og tester, og automatisert dokumentasjon. Jeg har satt meg inn i relevante standarder og rammeverk.</p>
+          <p lang="en">Improving code and test coverage, traceability between requirements, risks and tests, and automating documentation. I have studied relevant standards and frameworks.</p>
           <div class="stds" aria-label="Standarder og rammeverk / Standards and frameworks"><span>IEC 62304</span><span>ISO 13485</span><span>ISO 14971</span><span>ISO/IEC 27001</span><span>GDPR</span><span lang="no">Normen</span><span lang="en">Normen (NO)</span></div>
         </div>
         <div>
           <h3 lang="no">KI i utviklingsarbeidet</h3><h3 lang="en">AI in development</h3>
-          <p lang="no">Jeg leder KI-agenter omtrent som et utviklingsteam: tydelige oppgaver, automatiske kontroller, en ekstra gjennomgang – og et menneske som godkjenner hver endring. Jeg har også laget interne verktøy der agentene legger fram testresultater og sporbarhet, slik at den som godkjenner ser bevisene samlet.</p>
-          <p lang="en">I lead AI agents much like an engineering team: clear tasks, automatic checks, a second review – and a human who approves every change. I have also built internal tooling where the agents present test results and traceability, so the reviewer sees all the evidence in one place.</p>
+          <p lang="no">KI-agenter med tydelige oppgaver, automatiske kontroller og menneskelig godkjenning. Jeg har laget verktøy som samler testresultater og sporbarhet, og utforsker hvordan kode og dokumentasjon kan holdes konsistent.</p>
+          <p lang="en">AI agents with clear tasks, automated checks and human approval. I have built tools that consolidate test results and traceability, and am exploring ways to keep code and documentation consistent.</p>
         </div>
       </div>
     </div>
@@ -389,16 +389,14 @@
     <div class="wrap project">
       <div>
         <h2 lang="no">Det jeg bygger ved siden av jobb</h2><h2 lang="en">What I build alongside work</h2>
-        <p class="sub" lang="no"><strong>Et utvidbart lagringsformat for store romlige datasett.</strong> Det startet med store volumdatasett. Nå utvikler og prøver jeg ut utvidelser for gaussiske splats, LiDAR og andre punktskyer, avstandsfelt (SDF) og strømming av store trekantnett, både statiske og animerte.</p>
-        <p class="sub" lang="en"><strong>An extensible storage format for large spatial datasets.</strong> It started with large volumetric datasets. I am now developing and prototyping extensions for Gaussian splats, LiDAR and other point clouds, signed distance fields (SDFs), and streamed triangle meshes, both static and animated.</p>
+        <p class="sub" lang="no"><strong>Et utvidbart lagringsformat for store romlige datasett.</strong> Det startet med volumdata. Nå utvikler og prøver jeg ut flere datatyper:</p>
+        <p class="sub" lang="en"><strong>An extensible storage format for large spatial datasets.</strong> Starting with volumetric data, I am now prototyping support for other data types:</p>
         <ul class="facts" lang="no"><li>3D- og 4D-volumer</li><li>Gaussian splats</li><li>LiDAR og punktskyer</li><li>Avstandsfelt</li><li>Strømmede og animerte trekantnett</li></ul>
         <ul class="facts" lang="en"><li>3D and 4D volumes</li><li>Gaussian splats</li><li>LiDAR and point clouds</li><li>Distance fields</li><li>Streamed and animated meshes</li></ul>
-        <p class="sub" lang="no">Datatypene bygger på et felles lag for komprimering, integritetskontroll, kryptering og strømming fra disk eller skyen. Formatet støtter sikker, trinnvis skriving og oppdatering med versjonering, slik at lesere kan arbeide mot en konsistent versjon mens nye data skrives. Jeg bruker formatet til å visualisere data direkte fra lagring, der bare det som trengs, hentes inn. Målet er å kunne kombinere ulike datatyper i én scene, også når dataene er større enn GPU-minnet.</p>
-        <p class="sub" lang="no">Formatet utvikles med en detaljert spesifikasjon, en samling konformitetstester, uavhengige lesere implementert fra spesifikasjonen og mutasjonstesting for å kontrollere at testene fanger opp feil.</p>
-        <p class="sub" lang="en">The data types build on a shared layer for compression, integrity checks, encryption and streaming from disk or the cloud. The format supports safe, incremental writes and versioned updates, allowing readers to work with a consistent version while new data is being written. I use the format to visualize data directly from storage, loading only what is needed. The goal is to combine different data types in a single scene, even when the data exceeds GPU memory.</p>
-        <p class="sub" lang="en">The format is backed by a detailed specification, a conformance test corpus, independent readers implemented from the specification, and mutation testing to check that the tests catch defects.</p>
-        <p class="sub" lang="no"><strong>Et utviklerverktøy for å holde prosjektinformasjon konsistent.</strong> Informasjon som API-definisjoner, konfigurasjon, krav og tester beskrives én gang og valideres automatisk. Verktøyet genererer kode, dokumentasjon og rapporter fra samme grunnlag, og oppdager avvik i genererte filer. Dette er særlig nyttig når både mennesker og KI-agenter gjør endringer.</p>
-        <p class="sub" lang="en"><strong>A developer tool for keeping project information consistent.</strong> Shared information such as API definitions, configuration, requirements and tests is maintained in one place and validated automatically. The tool generates code, documentation and reports from the same source, and detects inconsistencies in generated files. This is particularly useful when both people and AI agents make changes.</p>
+        <p class="sub" lang="no">Komprimering, integritetskontroll, kryptering og strømming fra disk eller skyen. Sikre, versjonerte oppdateringer gir konsistente lesinger mens nye data skrives. Direkte visualisering fra lagring, med mål om blandede scener større enn GPU-minnet.</p>
+        <p class="sub" lang="no">Detaljert spesifikasjon, konformitetstestkorpus, uavhengige lesere fra spesifikasjonen og mutasjonstesting.</p>
+        <p class="sub" lang="en">Compression, integrity checks, encryption and streaming from disk or cloud. Safe, versioned updates allow consistent reads while data is written. Visualization directly from storage, with the goal of mixed scenes larger than GPU memory.</p>
+        <p class="sub" lang="en">Detailed specification, conformance test corpus, independent readers built from the specification, and mutation testing.</p>
       </div>
       <figure class="pipe-wrap">
       <svg class="pipe" viewBox="0 20 640 190" role="img" aria-labelledby="pipeT">
@@ -452,12 +450,12 @@
         <ol>
           <li class="med"><span class="yr">2021 –</span><div class="body"><h3>Setred Medical Technology</h3>
             <p class="role">Senior Scientific Programmer, Rendering Lead</p>
-            <p class="d" lang="no">Videreutvikling av selskapets renderingmotor for medisinsk 3D-visning, inkludert overgang fra Direct3D 11 til Direct3D 12. Jeg har jobbet med å øke robustheten, testdekningen og sporbarheten med utgangspunkt i kravene til programvaresikkerhetsklasse C etter IEC 62304, som forberedelse til en eventuell sertifisering. Teknisk dokumentasjon, arbeid med standarder og KI-assistert utvikling med menneskelig godkjenning har også vært en betydelig del av arbeidet de siste årene. Jeg har dessuten gjort markedsundersøkelser om ultralyd i medisin og diagnostikk som grunnlag for fremtidig produktutvikling.</p>
-            <p class="d" lang="en">Development of the company's rendering engine for medical 3D visualization, including upgrading from Direct3D 11 to Direct3D 12. I have worked on improving robustness, test coverage and traceability, guided by IEC 62304 software safety Class C requirements, in preparation for a potential certification process. Technical documentation, studying standards and AI-assisted development with human approval have also been a substantial part of my work in recent years. I have also conducted market research on ultrasound in medicine and diagnostics to inform future product development.</p></div></li>
+            <ul class="highlights" lang="no"><li>Oppgradering av renderingmotor for medisinsk 3D-visning fra Direct3D 11 til 12.</li><li>Robusthet, testdekning, dokumentasjon og sporbarhet; forberedelser til IEC 62304 klasse C.</li><li>KI-assistert utvikling med menneskelig godkjenning.</li><li>Markedsundersøkelser innen ultralyd og diagnostikk for fremtidig produktutvikling.</li></ul>
+            <ul class="highlights" lang="en"><li>Worked on upgrading the medical 3D rendering engine from Direct3D 11 to 12.</li><li>Robustness, test coverage, documentation and traceability; preparation for IEC 62304 Class C.</li><li>AI-assisted development with human approval.</li><li>Market research on ultrasound and diagnostics to inform product development.</li></ul></div></li>
           <li class="geo"><span class="yr">2011 <span class="to">– 2020</span></span><div class="body"><h3>Kalkulo / Bluware</h3>
             <p class="role">Senior Scientific Programmer</p>
-            <p class="d" lang="no">Videreutviklet 4DPlates, en 3D-visning av jordkloden, med brukergrensesnitt for å plassere transekter (snittlinjer) på jordkloden. Arbeidet også med kode- og frontendforbedringer for Equinor, noe volumvisualisering og webutvikling med React og TypeScript. Utviklet også Setreds medisinske 3D-visningsprogram, med live strømming av 3D/4D-ultralyd fra ultralydskannere, opptak og avspilling. VR-prosjekt i Unity for en museumsutstilling på Fornebu. Valgt verneombud.</p>
-            <p class="d" lang="en">Improved 4DPlates, a 3D globe viewer, by adding a user interface for placing transects on the globe. Also worked on code and frontend improvements for Equinor, some volumetric visualization, and web development using React and TypeScript. Also co-developed Setred's medical 3D visualization application, with live streaming of 3D/4D ultrasound from ultrasound scanners, recording and playback. Unity VR project for a museum exhibition at Fornebu. Elected safety representative.</p></div></li>
+            <ul class="highlights" lang="no"><li>4DPlates: brukergrensesnitt for å plassere transekter på jordkloden.</li><li>Kode- og frontendforbedringer for Equinor, noe volumvisualisering.</li><li>3D/4D-ultralyd for Setred: strømming, opptak og avspilling.</li><li>Unity VR-prosjekt for en museumsutstilling på Fornebu; valgt verneombud.</li></ul>
+            <ul class="highlights" lang="en"><li>4DPlates globe viewer: interface for placing transects on the globe.</li><li>Code and frontend improvements for Equinor; some volumetric visualization.</li><li>3D/4D ultrasound at Setred: streaming, recording and playback.</li><li>Unity VR project for a museum exhibition at Fornebu; elected safety representative.</li></ul></div></li>
           <li class="web"><span class="yr">2009 <span class="to">– 2011</span></span><div class="body"><h3>MilesAhead / Aspiro</h3>
             <p class="role">Senior Developer</p>
             <p class="d" lang="no">Utvikling av backend for flere spill, integrasjon mot Microsoft SQL Server, betalingsintegrasjoner og sanntidskommunikasjon.</p>
@@ -485,8 +483,8 @@
         <div class="me-text">
         <h2 lang="no">Utenom jobben</h2><h2 lang="en">Outside work</h2>
 
-        <p class="statement" lang="no">Mesteparten av tiden går til familien – kona, datteren vår og rottene Småen, Tassen og Bamse. Ellers synger jeg tenor i <a href="https://www.osloglobalchoir.com" target="_blank" rel="noopener">Oslo Global Choir</a> og klatrer to–tre ganger i uka. <span class="q">Jeg trives med folk – både rundt et kodeproblem og på buldreveggen.</span></p>
-        <p class="statement" lang="en">Most of my time goes to my family – my wife, our daughter and our rats Småen, Tassen and Bamse. I also sing tenor in <a href="https://www.osloglobalchoir.com" target="_blank" rel="noopener">Oslo Global Choir</a> and climb two or three times a week. <span class="q">I enjoy people – around a code problem as much as at the bouldering wall.</span></p>
+        <p class="statement" lang="no">Jeg trives med familien, synger tenor i <a href="https://www.osloglobalchoir.com" target="_blank" rel="noopener">Oslo Global Choir</a> og klatrer regelmessig. <span class="q">Koret og klatringen gir meg gode sosiale fellesskap.</span></p>
+        <p class="statement" lang="en">I enjoy family life, sing tenor in <a href="https://www.osloglobalchoir.com" target="_blank" rel="noopener">Oslo Global Choir</a> and climb regularly. <span class="q">Choir and climbing are important social communities for me.</span></p>
         <svg class="choir" viewBox="20 -4 270 176" role="img" aria-labelledby="choirT">
           <title id="choirT">Tegning: et kor som synger, med Jørn i nisselue på bakerste rad</title>
           <rect x="20" y="150" width="270" height="22" rx="6" fill="#DDE3E8"/>
@@ -551,8 +549,8 @@
   <div class="wrap">
     <h2 lang="no">Ser dere etter en erfaren teknisk leder, arkitekt eller rådgiver?</h2>
     <h2 lang="en">Looking for an experienced technical lead, architect or advisor?</h2>
-    <p class="sub" lang="no">Jeg er særlig interessert i faste roller innen teknisk ledelse, arkitektur, teknisk produktledelse og teknologirådgivning, men også åpen for andre muligheter. Jeg er tilgjengelig for konsulentoppdrag fra mars 2027 og holder til i Oslo.</p>
-    <p class="sub" lang="en">I am particularly interested in permanent roles in technical leadership, architecture, technical product management and technology advisory, but open to other opportunities. I am available for consulting from March 2027 and based in Oslo.</p>
+    <p class="sub" lang="no">Jeg søker en fast rolle innen utvikling med bredere ansvar, teknisk ledelse, arkitektur eller produktarbeid. Også åpen for selvstendige oppdrag fra mars 2027. Oslo.</p>
+    <p class="sub" lang="en">I am looking for a permanent role in software development with broader responsibilities, technical leadership, architecture or product work. Also open to independent assignments from March 2027. Based in Oslo.</p>
     <p class="sign" lang="no">Jeg tar gjerne en kakao eller gløgg og en prat – Jørn</p><p class="sign" lang="en">Happy to share a hot chocolate or mulled wine and a chat – Jørn</p>
     <div class="actions">
       <a class="btn" href="mailto:jornskaa@gmail.com"><span lang="no">Send meg en e-post</span><span lang="en">Send me an email</span></a>
