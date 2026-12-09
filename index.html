@@ -204,8 +204,9 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
   .log::before{content:"";position:absolute;left:7.5rem;top:.4rem;bottom:2.8rem;width:2px;background:var(--rule)}
   .log ol{list-style:none;margin:0;padding:0}
   .log ol>li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);padding:0 0 2.4rem}
-  .log .highlights{color:var(--muted);margin:.35rem 0 0;padding-left:1.15rem}
-  .log .highlights li{margin:.2rem 0}
+  .log .highlights{list-style:none;color:var(--muted);margin:.65rem 0 0;padding:0}
+  .log .highlights li+li{margin-top:.65rem}
+  .log .highlights strong{color:var(--ink);font-weight:600}
   .log .yr{font-weight:700;font-variant-numeric:tabular-nums;padding-right:1.4rem;text-align:right;color:var(--muted);font-size:.98rem;line-height:1.9}
   .log .body{position:relative;padding-left:2rem}
   .log .body::before{content:"";position:absolute;left:-6px;top:.55rem;width:14px;height:14px;border-radius:50%;border:3px solid var(--film);background:var(--k,#8a9aa5)}
@@ -296,10 +297,13 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
     .nav a{display:none}
     .langs{border-left:0;margin-left:0;padding-left:0}
     .domains,.craft,.project{grid-template-columns:1fr}
-    .log::before{left:4.6rem}
-    .log ol>li{grid-template-columns:4.6rem minmax(0,1fr)}
-    .log .yr{font-size:.85rem;padding-right:1rem}
-    .log .yr .to{display:block}
+    .log{margin-top:1.7rem}
+    .log::before{left:6px}
+    .log ol>li{position:relative;display:block;padding:0 0 1.9rem 1.5rem}
+    .log ol>li::before{content:"";position:absolute;left:0;top:.35rem;width:14px;height:14px;border-radius:50%;border:3px solid var(--film);background:var(--k,#8a9aa5)}
+    .log .yr{display:block;text-align:left;font-size:.85rem;padding:0;margin-bottom:.15rem;line-height:1.6}
+    .log .body{padding-left:0}
+    .log .body::before{display:none}
   }
 </style>
 </head>
@@ -502,29 +506,47 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
         <ol>
           <li class="med"><span class="yr">2021 –</span><div class="body"><h3>Setred Medical Technology</h3>
             <p class="role">Senior Scientific Programmer, Rendering Lead</p>
-            <ul class="highlights" lang="no"><li>Videreutviklet programvare for å utforske medisinske bilder i 3D, inkludert oppgradering fra Direct3D 11 til 12.</li><li>Jobbet med robusthet, testing, dokumentasjon og sporbarhet som forberedende kvalitetsarbeid, med utgangspunkt i blant annet IEC 62304 (klasse C), ISO 14971, ISO 13485, Normen og ISO/IEC 27001.</li><li>Brukt KI i utvikling, dokumentasjon og undersøkelser, med automatiske kontroller og menneskelig gjennomgang.</li><li>Utforsket muligheter for nye produkter gjennom utvikling og markedsundersøkelser om visualisering og analyse av ultralyddata.</li></ul>
-            <ul class="highlights" lang="en"><li>Developed software for exploring medical images in 3D, including upgrading from Direct3D 11 to 12.</li><li>Worked on robustness, testing, documentation and traceability in preparation for possible certification, guided by IEC 62304 (Class C), ISO 14971, ISO 13485, Normen and ISO/IEC 27001, among others.</li><li>Used AI for development, documentation and research, with automated checks and human review.</li><li>Explored opportunities for new products through development and market research on ultrasound visualization and analysis.</li></ul></div></li>
+            <ul class="highlights" lang="no">
+              <li><strong>Produktutvikling og visualisering.</strong> Videreutviklet medisinsk 3D-programvare (Direct3D 11 til 12) og utforsket nye produkter for visualisering og analyse av ultralyddata gjennom utvikling og markedsundersøkelser.</li>
+              <li><strong>Kvalitet og sikkerhet.</strong> Forbedret robusthet, testing, dokumentasjon og sporbarhet i forkant av en eventuell sertifisering, med utgangspunkt i <a href="#standarder">standarder</a> for medisinsk programvare, risiko, kvalitet og informasjonssikkerhet.</li>
+              <li><strong>KI i utviklingsarbeidet.</strong> Brukt KI til utvikling, dokumentasjon og undersøkelser, med automatiske kontroller og menneskelig gjennomgang.</li>
+            </ul>
+            <ul class="highlights" lang="en">
+              <li><strong>Product development and visualization.</strong> Developed medical 3D software (Direct3D 11 to 12) and explored new products for ultrasound visualization and analysis through development and market research.</li>
+              <li><strong>Quality and safety.</strong> Improved robustness, testing, documentation and traceability in preparation for possible certification, guided by <a href="#standarder">standards</a> for medical software, risk, quality and information security.</li>
+              <li><strong>AI-assisted work.</strong> Used AI for development, documentation and research, with automated checks and human review.</li>
+            </ul></div></li>
           <li class="geo"><span class="yr">2011 <span class="to">– 2020</span></span><div class="body"><h3>Kalkulo / Bluware</h3>
             <p class="role">Senior Scientific Programmer</p>
-            <ul class="highlights" lang="no"><li>Brukergrensesnitt for geodata på en 3D-jordklode, inkludert plassering av transekter.</li><li>Kode- og frontendforbedringer i energiprosjekter, noe volumvisualisering.</li><li>3D-visningsprogram for Setred med interaktivt brukergrensesnitt, forhåndsinnstillinger, skjermbilder og lagring, samt strømming, opptak og avspilling av 3D/4D-ultralyd.</li><li>Unity VR-prosjekt for en museumsutstilling på Fornebu.</li><li>Ga faglig retning og støtte til en kollega som undersøkte visualiseringsteknologier for en VR-demo i olje- og gassbransjen.</li><li>Valgt verneombud; arrangerte og holdt faglige presentasjoner, og tok sosiale initiativ (en periode uoffisiell «Head of Cake»).</li></ul>
-            <ul class="highlights" lang="en"><li>User interface development for geospatial visualization on a 3D globe, including transect placement.</li><li>Code and frontend improvements in energy-sector projects; some volumetric visualization.</li><li>Medical 3D visualization application for Setred with interactive GUI, presets, screenshots and storage, plus 3D/4D ultrasound streaming, recording and playback.</li><li>Unity VR project for a museum exhibition at Fornebu.</li><li>Provided technical direction and support to a colleague who evaluated visualization technologies for a VR demonstration in the oil and gas industry.</li><li>Elected safety representative; organized and gave technical talks, and contributed to social initiatives, including a stint as unofficial ‘Head of Cake’.</li></ul></div></li>
+            <ul class="highlights" lang="no">
+              <li><strong>Geodata og energi.</strong> Utviklet grensesnitt for en 3D-jordklode med transekter, og forbedret kode og frontend i energiprosjekter.</li>
+              <li><strong>Medisinsk programvare.</strong> Interaktiv 3D-visning for Setred, inkludert strømming, opptak og avspilling av ultralyddata.</li>
+              <li><strong>VR og faglig veiledning.</strong> Bidro til en museumsutstilling på Fornebu i Unity. Veiledet en kollega i en studie av visualiseringsteknologier for en VR-demo i olje- og gassbransjen.</li>
+              <li><strong>Fagmiljø og trivsel.</strong> Valgt verneombud, arrangerte og holdt faglige presentasjoner og tok sosiale initiativ – en periode som uoffisiell «Head of Cake».</li>
+            </ul>
+            <ul class="highlights" lang="en">
+              <li><strong>Geospatial and industrial software.</strong> Developed user interfaces for a 3D globe with transects, and improved code and frontend software in energy-sector projects.</li>
+              <li><strong>Medical software.</strong> Interactive 3D visualization for Setred, including ultrasound streaming, recording and playback.</li>
+              <li><strong>VR and technical guidance.</strong> Contributed to a museum exhibition at Fornebu in Unity. Guided a colleague evaluating visualization technologies for an oil and gas VR demonstration.</li>
+              <li><strong>Knowledge sharing and workplace culture.</strong> Elected safety representative, organized and gave technical talks, and contributed to social initiatives – including a stint as unofficial ‘Head of Cake’.</li>
+            </ul></div></li>
           <li class="web"><span class="yr">2009 <span class="to">– 2011</span></span><div class="body"><h3>MilesAhead / Aspiro</h3>
             <p class="role">Senior Developer</p>
             <p class="d" lang="no">Frontend- og backendutvikling for ulike spill, inkludert sidespill. Integrasjon mot Microsoft SQL Server, betalingsløsninger og sanntidskommunikasjon.</p>
             <p class="d" lang="en">Frontend and backend development for various games, including side games. Microsoft SQL Server, payment integrations and real-time communication.</p></div></li>
           <li class="med"><span class="yr">2006 <span class="to">– 2009</span></span><div class="body"><h3>Medinnova / Setred</h3>
             <p class="role" lang="no">Programvareutvikler</p><p class="role" lang="en">Software Developer</p>
-            <p class="d" lang="no">Utviklet selskapets volumrenderingskode, programvare for interaksjon med volumdata og algoritmer for autostereoskopiske 3D-skjermer (3D uten briller), inkludert CUDA-basert interpolasjon av visninger fra OpenGL. Forskningsprogramvare og gjennomføring av studier sammen med klinikere.</p>
-            <p class="d" lang="en">Developed the company's volume rendering code, interactive data visualization software and algorithms for autostereoscopic (glasses-free) 3D displays, including CUDA-based interpolation of views from OpenGL. Developed research software and helped clinicians conduct studies.</p>
+            <p class="d" lang="no">Utviklet volumrenderingskode, interaktiv visualisering og algoritmer for 3D-skjermer uten briller (CUDA og OpenGL). Utviklet forskningsprogramvare og bidro til studier sammen med klinikere.</p>
+            <p class="d" lang="en">Developed volume rendering code, interactive visualization and algorithms for glasses-free 3D displays (CUDA and OpenGL). Built research software and helped clinicians conduct studies.</p>
             <a class="video-link" href="https://www.youtube.com/watch?v=zkwq_cQNLU8" target="_blank" rel="noopener"><span lang="no">Se Setred Clariti 3D-skjerm på YouTube ↗</span><span lang="en">Watch the Setred Clariti 3D display on YouTube ↗</span></a></div></li>
           <li class="med"><span class="yr">2005 <span class="to">– 2006</span></span><div class="body"><h3>Rikshospitalet – Intervensjonssenteret</h3>
             <p class="role" lang="no">Forskningsutvikler</p><p class="role" lang="en">Research Developer</p>
-            <p class="d" lang="no">Bidro i EU-prosjektet ARISER og utviklet forskningsinfrastruktur, inkludert et SCons-basert byggsystem (AutoSCons). Forskning på AR i MR-miljø, VR-systemer med spesialbygd speilhodesett og støtte til andre forskere.</p>
-            <p class="d" lang="en">Contributed to the EU ARISER project and developed research infrastructure, including an SCons-based build system (AutoSCons). AR research in MRI environments, work with a custom-built mirror-based VR headset, and support for fellow researchers.</p></div></li>
+            <p class="d" lang="no">Bidro i EU-prosjektet ARISER, utviklet forskningsinfrastruktur (AutoSCons) og støttet andre forskere. Arbeidet med AR i MR-miljø og VR-systemer, inkludert et speilbasert hodesett.</p>
+            <p class="d" lang="en">Contributed to the EU ARISER project, built research infrastructure (AutoSCons), and supported fellow researchers. Worked on AR in MRI environments and VR systems, including a mirror-based headset.</p></div></li>
           <li class="med"><span class="yr">2005</span><div class="body"><h3>NTNU</h3>
             <p class="role" lang="no">Sivilingeniør i datateknikk, visualisering og komplekse systemer</p><p class="role" lang="en">MSc Computer Science, visualization and complex systems</p>
-            <p class="d" lang="no">Masteroppgave om utvidet virkelighet for MR-styrt kirurgi. Fag om superdatamaskiner. Prosjekter: virtuell rekonstruksjon av Sverresborg for et VR-rom med SGI Onyx-maskinvare, et flerspillerspill inspirert av Space Invaders og en virtuell brønn i Eksperter i team – interaktiv kunst som reagerte på betrakterens avstand.</p>
-            <p class="d" lang="en">Thesis on augmented reality for MR-guided surgery. Coursework included supercomputers. Projects: virtual reconstruction of Sverresborg for an immersive VR room running on SGI Onyx hardware, a multiplayer Space Invaders-style game, and a virtual well in Experts in Teamwork – interactive art responding to the viewer's distance.</p></div></li>
+            <p class="d" lang="no">Masteroppgave om AR for MR-styrt kirurgi. Fag om superdatamaskiner og prosjekter innen VR (Sverresborg på SGI Onyx), flerspillerspill og interaktiv kunst (virtuell brønn i Eksperter i team).</p>
+            <p class="d" lang="en">Thesis on AR for MR-guided surgery. Supercomputer coursework and projects in VR (Sverresborg on SGI Onyx), multiplayer games and interactive art (a virtual well in Experts in Teamwork).</p></div></li>
           <li class="web"><span class="yr">2004</span><div class="body"><h3>Systems in Motion</h3>
             <p class="role" lang="no">Programmerer – sommerjobb</p><p class="role" lang="en">Programmer – summer job</p>
             <p class="d" lang="no">Feilretting i Coin3D, et 3D-bibliotek basert på Open Inventor, hovedsakelig med C/C++ på Linux.</p>
@@ -593,11 +615,11 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
       </div>
 
       <div class="craft">
-        <div>
+        <div id="standarder">
           <h3 lang="no">Kvalitet, dokumentasjon og sporbarhet</h3><h3 lang="en">Quality, documentation and traceability</h3>
-          <p lang="no">Forbedring av kode og testdekning, sporbarhet mellom krav, risiko og tester, og automatisert dokumentasjon. Jeg har satt meg inn i relevante standarder og rammeverk.</p>
-          <p lang="en">Improving code and test coverage, traceability between requirements, risks and tests, and automating documentation. I have studied relevant standards and frameworks.</p>
-          <div class="stds" aria-label="Standarder og rammeverk / Standards and frameworks"><span>IEC 62304</span><span>ISO 13485</span><span>ISO 14971</span><span>ISO/IEC 27001</span><span>GDPR</span><span lang="no">Normen</span><span lang="en">Normen (NO)</span></div>
+          <p lang="no">Forbedring av kode og testdekning, sporbarhet mellom krav, risiko og tester, og automatisert dokumentasjon. I Setred har dette arbeidet tatt utgangspunkt i flere relevante standarder og rammeverk.</p>
+          <p lang="en">Improving code and test coverage, traceability between requirements, risks and tests, and automating documentation. At Setred, this work has been guided by several relevant standards and frameworks.</p>
+          <div class="stds" aria-label="Standarder og rammeverk / Standards and frameworks"><span lang="no">IEC 62304 (klasse C)</span><span lang="en">IEC 62304 (Class C)</span><span>ISO 13485</span><span>ISO 14971</span><span>ISO/IEC 27001</span><span>GDPR</span><span lang="no">Normen</span><span lang="en">Normen (NO)</span></div>
         </div>
         <div>
           <h3 lang="no">KI i utviklingsarbeidet</h3><h3 lang="en">AI in development</h3>
