@@ -94,8 +94,14 @@
   .ramp.seis{background:linear-gradient(90deg,#1E46A0 0%,#6E9FE6 30%,#F0F0F0 50%,#E6785A 70%,#C2402F 92%,#FFD95A 100%)}
   .domain h3{font-size:1.6rem;letter-spacing:-.02em;font-weight:700;margin-bottom:.8rem}
   .domain p{color:var(--muted);max-width:30rem}
-  .domain ul{list-style:none;padding:0;margin:1.4rem 0 0;display:flex;flex-wrap:wrap;gap:.45rem}
-  .domain li{font-size:.88rem;padding:.3rem .75rem;border-radius:999px;background:var(--paper);border:1px solid var(--rule)}
+  .tech{border-top:1px solid var(--rule);margin-top:3.5rem;padding-top:2.5rem}
+  .tech>h3{font-size:1.6rem;letter-spacing:-.02em}
+  .tech-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;margin-top:1.5rem}
+  .tech-grid h4{font:700 1rem/1.4 var(--f);margin:0 0 .65rem}
+  .tech-grid ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.45rem}
+  .tech-grid li{font-size:.88rem;padding:.3rem .75rem;border-radius:999px;background:var(--paper);border:1px solid var(--rule)}
+  @media(max-width:900px){.tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:480px){.tech-grid{grid-template-columns:1fr}}
 
   .craft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);margin-top:3.5rem;padding-top:3rem;border-top:1px solid var(--rule)}
   .craft h3{font-size:1.3rem;font-weight:700;margin-bottom:.6rem}
@@ -320,22 +326,41 @@
           <h3 lang="no">Medisinsk teknologi</h3><h3 lang="en">Medical technology</h3>
           <p lang="no">Programvare for leger og deres forskningsarbeid, blant annet en SoftSlice-funksjon, og utvikling av løsninger rettet mot klinisk bruk. Hos Setred har jeg jobbet med 3D-visning av CT, MR og ultralyd, også direkte fra ultralydskanneren. Tidligere utvidet virkelighet for MR-styrt kirurgi på Rikshospitalet.</p>
           <p lang="en">Software for doctors and their research, including a SoftSlice feature, as well as solutions intended for clinical use. At Setred I have worked on 3D visualization of CT, MRI and ultrasound, including live data from the ultrasound scanner. Earlier: augmented reality for MR-guided surgery at Rikshospitalet.</p>
-          <ul><li>Direct3D</li><li>C++</li><li>C#</li><li>CUDA</li><li>Blazor</li><li lang="no">Ultralyd</li><li lang="en">Ultrasound</li><li lang="no">Kliniske forsøk</li><li lang="en">Clinical trials</li></ul>
         </article>
         <article class="domain">
           <div class="ramp seis" aria-hidden="true"></div>
           <h3 lang="no">Olje og gass</h3><h3 lang="en">Oil &amp; gas</h3>
           <p lang="no">Programvare for olje- og gasselskaper hos Kalkulo og Bluware: visning og analyse av seismikk og andre store 3D-data, og et VR-prosjekt.</p>
           <p lang="en">Software for oil &amp; gas companies at Kalkulo and Bluware: viewing and analysing seismic and other large 3D data, and a VR project.</p>
-          <ul><li lang="no">Seismikk</li><li lang="en">Seismic</li><li>HueSpace</li><li>C++</li><li>Unity</li><li>React</li><li>TypeScript</li></ul>
         </article>
         <article class="domain">
           <div class="ramp sys" aria-hidden="true"></div>
           <h3 lang="no">Systemutvikling</h3><h3 lang="en">Software engineering</h3>
           <p lang="no">Backend og web: servere, betalingsløsninger og sanntidskommunikasjon, webløsninger og automatisert bygg og test i Azure.</p>
           <p lang="en">Backend and web: servers, payment solutions and real-time communication, web solutions and automated build and test in Azure.</p>
-          <ul><li>C#/.NET</li><li>ASP.NET</li><li>WebSocket</li><li>Azure DevOps</li><li>Python</li><li>Java</li></ul>
         </article>
+      </div>
+
+      <div class="tech">
+        <h3 lang="no">Teknologi og arbeidsmåter</h3><h3 lang="en">Technologies and engineering practices</h3>
+        <div class="tech-grid">
+          <article>
+            <h4 lang="no">Programvareutvikling</h4><h4 lang="en">Software development</h4>
+            <ul><li>C/C++</li><li>C#/.NET</li><li>Python</li><li>TypeScript</li><li>Java</li></ul>
+          </article>
+          <article>
+            <h4 lang="no">3D og visualisering</h4><h4 lang="en">3D and visualization</h4>
+            <ul><li>Direct3D / DirectX 12</li><li>CUDA</li><li>Unity</li><li>Open Inventor / Coin3D</li><li>HueSpace</li></ul>
+          </article>
+          <article>
+            <h4>Web</h4>
+            <ul><li>React</li><li>Blazor</li><li>ASP.NET</li><li>WebSocket</li></ul>
+          </article>
+          <article>
+            <h4 lang="no">Utviklingspraksis</h4><h4 lang="en">Development practices</h4>
+            <ul><li>Azure DevOps</li><li>CI/CD</li><li lang="no">Automatisert testing</li><li lang="en">Automated testing</li><li lang="no">KI-agenter</li><li lang="en">AI agents</li><li lang="no">Dokumentasjon og sporbarhet</li><li lang="en">Documentation and traceability</li></ul>
+          </article>
+        </div>
       </div>
 
       <div class="craft">
