@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="no" data-lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jørn Skaarud Karlsen – programvareutvikler</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#13212C">
+<meta name="description" content="Jørn Skaarud Karlsen: programvareutvikler med 20 års erfaring fra medisinsk teknologi, sertifisering, olje og gass og visualisering. Oslo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,900;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --room:#0F1D27;      /* granskingsrom: mørk blågrafitt */
+    --film:#EDF1F3;      /* lys flate */
+    --paper:#F8FAFB;
+    --ink:#13212C;
+    --muted:#5C6E7A;
+    --muted-dark:#93A6B3;
+    --bone:#EFE3C8;      /* bein i CT-overføringsfunksjonen */
+    --seis-red:#C2402F;  /* seismisk positiv amplitude */
+    --seis-blue:#2D5DB0; /* seismisk negativ amplitude */
+    --rule:#CBD5DB;
+    --f:"Schibsted Grotesk", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html[data-lang="no"] [lang="en"], html[data-lang="en"] [lang="no"]{display:none !important}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--film);color:var(--ink);font:400 1.0625rem/1.6 var(--f);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-underline-offset:.2em}
+  :focus-visible{outline:3px solid var(--bone);outline-offset:3px;border-radius:3px}
+  .light :focus-visible{outline-color:var(--seis-blue)}
+  .wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+  h1,h2,h3{font-family:var(--f);margin:0}
+  p{margin:0}
+
+  /* ---------- HERO ---------- */
+  .hero{background:var(--room);color:#E6EDF1;position:relative;overflow:hidden}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;position:relative;z-index:2}
+  .mark{font-weight:700;letter-spacing:-.01em;text-decoration:none}
+  .nav{display:flex;gap:1.6rem;align-items:center;font-size:.95rem}
+  .nav a{text-decoration:none;color:var(--muted-dark)}
+  .nav a:hover{color:#fff}
+  .langs{display:flex;gap:.2rem;margin-left:.6rem;padding-left:1.2rem;border-left:1px solid #2A3E4E}
+  .langs button{font:500 .9rem var(--f);background:none;border:0;color:var(--muted-dark);cursor:pointer;padding:.25rem .4rem}
+  .langs button[aria-pressed="true"]{color:#fff;text-decoration:underline;text-underline-offset:.35em}
+
+  .stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:1rem;min-height:min(88vh,52rem);padding-bottom:3rem}
+  .stage > div:first-child{position:relative;z-index:2}
+  .intro{display:flex;gap:1.3rem;align-items:center;margin:1.8rem 0 2.2rem}
+  .intro .lead{margin:0 !important}
+  .portrait{flex:none;width:clamp(88px,8vw,116px);height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;border:3px solid var(--bone)}
+  .hello{font-family:'Caveat',cursive;font-size:clamp(1.6rem,2.4vw,2.2rem);color:var(--bone);margin:0 0 .2rem;transform:rotate(-2deg);transform-origin:left}
+  .story{max-width:44rem;margin-top:2.4rem;display:grid;gap:1rem;font-size:1.15rem;color:var(--ink)}
+  .story em{font-style:italic}
+  .doodles{display:flex;gap:1.2rem;margin:-.6rem 0 1.6rem}
+  .doodles svg{width:44px;height:44px;fill:none;stroke:var(--seis-red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .doodles svg:nth-child(2){stroke:var(--seis-blue)}
+  .doodles svg:nth-child(3){stroke:#8a6d3b}
+  .doodles svg:nth-child(4){stroke:var(--muted)}
+  .ratname{font-family:'Caveat',cursive;font-size:22px;font-weight:700;fill:var(--bone)}
+  .sign{font-family:'Caveat',cursive;font-size:clamp(1.6rem,2.6vw,2.2rem);color:var(--bone);margin-top:1.6rem}
+  .hero h1{font-weight:900;font-size:clamp(3rem,7.2vw,6.6rem);line-height:.88;letter-spacing:-.045em;color:#fff}
+  .hero h1 span{display:block}
+  .hero h1 .soft{font-weight:400;color:var(--bone)}
+  .hero .lead{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5;max-width:28rem;margin:1.8rem 0 2.2rem;color:#CBD7DE}
+
+  .viewer{position:relative;align-self:stretch;margin:0 calc(-1 * clamp(1.25rem,4vw,3rem)) 0 -6rem;min-height:30rem}
+  .viewer{background:radial-gradient(closest-side at 55% 50%,rgba(239,227,200,.10),rgba(239,227,200,0))}
+  .viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+  .viewer canvas:active{cursor:grabbing}
+
+  .console{max-width:28rem;background:rgba(22,40,58,.72);border:1px solid #29425A;border-radius:14px;padding:1rem 1rem .9rem;backdrop-filter:blur(6px)}
+  .ctitle{font-size:.88rem;color:#CBD7DE;margin:0 0 .8rem}
+  .seg{display:flex;gap:.3rem;background:#0C1720;border-radius:999px;padding:.25rem;width:max-content}
+  .seg button{font:500 .92rem var(--f);border:0;border-radius:999px;padding:.45rem 1rem;background:none;color:var(--muted-dark);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
+  .tf{display:block;width:100%;height:96px;margin-top:.9rem;border-radius:8px;cursor:crosshair;touch-action:none}
+  .console .hint{font-size:.85rem;color:var(--muted-dark);margin-top:.55rem;display:flex;justify-content:space-between;gap:1rem}
+  .console .hint button{font:500 .85rem var(--f);background:none;border:0;color:var(--bone);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:.25em;white-space:nowrap}
+
+  /* ---------- LYSE SEKSJONER ---------- */
+  .light section{padding:clamp(4rem,9vw,7.5rem) 0}
+  .statement{font-size:clamp(1.6rem,3.2vw,2.6rem);line-height:1.18;letter-spacing:-.02em;font-weight:500;max-width:52rem}
+  .statement .q{color:var(--muted)}
+  .me{border-top:1px solid var(--rule);padding-top:clamp(3rem,7vw,5rem)}
+  .me h2{margin-bottom:1.6rem}
+  .me .statement{font-size:clamp(1.35rem,2.4vw,2rem)}
+  h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.02;letter-spacing:-.035em;font-weight:900;max-width:40rem}
+  .sub{color:var(--muted);max-width:40rem;margin-top:1rem;font-size:1.1rem}
+  .sub strong{color:var(--ink);font-weight:700}
+  .sub.next{margin-top:.7rem;font-size:1rem}
+  .facts{list-style:none;padding:0;margin:.9rem 0 .4rem;display:flex;flex-wrap:wrap;gap:.45rem}
+  .facts li{font-size:.86rem;font-weight:500;padding:.3rem .7rem;border-radius:6px;background:var(--ink);color:var(--film)}
+  .contact .sub strong{color:#fff}
+
+  .domains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2rem,4vw,3.5rem);margin-top:3.5rem}
+  .domain .ramp{height:10px;border-radius:5px;margin-bottom:1.6rem}
+  .ramp.ct{background:linear-gradient(90deg,#1b2a36 0%,#1b2a36 22%,#E9A98C 30%,#C98794 50%,#7FBAC4 70%,#EFE3C8 86%,#FFF8EA 100%)}
+  .ramp.sys{background:linear-gradient(90deg,#13212C,#5C6E7A 60%,#CBD5DB)}
+  .ramp.seis{background:linear-gradient(90deg,#1E46A0 0%,#6E9FE6 30%,#F0F0F0 50%,#E6785A 70%,#C2402F 92%,#FFD95A 100%)}
+  .domain h3{font-size:1.6rem;letter-spacing:-.02em;font-weight:700;margin-bottom:.8rem}
+  .domain p{color:var(--muted);max-width:30rem}
+  .domain ul{list-style:none;padding:0;margin:1.4rem 0 0;display:flex;flex-wrap:wrap;gap:.45rem}
+  .domain li{font-size:.88rem;padding:.3rem .75rem;border-radius:999px;background:var(--paper);border:1px solid var(--rule)}
+
+  .craft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);margin-top:3.5rem;padding-top:3rem;border-top:1px solid var(--rule)}
+  .craft h3{font-size:1.3rem;font-weight:700;margin-bottom:.6rem}
+  .craft p{color:var(--muted)}
+  .stds{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+  .stds span{font-weight:500;font-size:.92rem;padding:.35rem .8rem;border-radius:6px;background:var(--ink);color:var(--film)}
+
+  /* Erfaring som en brønnlogg */
+  .log{position:relative;margin-top:2.5rem;max-width:58rem}
+  .log::before{content:"";position:absolute;left:7.5rem;top:.4rem;bottom:2.8rem;width:2px;background:var(--rule)}
+  .log ol{list-style:none;margin:0;padding:0}
+  .log li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);padding:0 0 2.4rem}
+  .log .yr{font-weight:700;font-variant-numeric:tabular-nums;padding-right:1.4rem;text-align:right;color:var(--muted);font-size:.98rem;line-height:1.9}
+  .log .body{position:relative;padding-left:2rem}
+  .log .body::before{content:"";position:absolute;left:-6px;top:.55rem;width:14px;height:14px;border-radius:50%;border:3px solid var(--film);background:var(--k,#8a9aa5)}
+  .log li.med{--k:#D9B98A}
+  .log li.geo{--k:var(--seis-red)}
+  .log li.web{--k:#8a9aa5}
+  .log h3{font-size:1.2rem;font-weight:700}
+  .log .role{font-size:.95rem;color:var(--ink);margin:.1rem 0 .35rem;font-weight:500}
+  .log p.d{color:var(--muted)}
+  .legend{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.2rem;font-size:.9rem;color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.45rem;vertical-align:.02em}
+
+  .project{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+  .pipe-wrap{margin:0}
+  .project .pipe-wrap{position:sticky;top:2rem;margin-top:5rem}
+  @media (max-width:900px){.project .pipe-wrap{position:static;margin-top:1.5rem}}
+  .pipe{width:100%;height:auto;display:block}
+  .pipe text{font-family:var(--f)}
+  .pipe-cap{margin:.6rem 0 0;font-size:.95rem;color:#5C6E7A;max-width:36rem}
+
+  /* ---------- KONTAKT ---------- */
+  .contact{background:var(--room);color:#E6EDF1;padding:clamp(4.5rem,10vw,8rem) 0 3rem}
+  .contact h2{color:#fff;max-width:48rem}
+  .contact .sub{color:#B9C7D0}
+  .actions{display:flex;flex-wrap:wrap;gap:1rem 1.4rem;align-items:center;margin-top:2.4rem}
+  .btn{display:inline-block;font:700 1.05rem var(--f);background:var(--bone);color:var(--ink);padding:1rem 1.6rem;border-radius:999px;text-decoration:none}
+  .btn:hover{background:#fff}
+  .btn.ghost{background:none;color:var(--bone);box-shadow:inset 0 0 0 2px var(--bone)}
+  .btn.ghost:hover{background:var(--bone);color:var(--ink)}
+  .mail{color:#B9C7D0;font-size:1rem}
+  footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid #23374A;font-size:.88rem;color:var(--muted-dark);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+
+  /* ---------- julepynt og dekor ---------- */
+  html:not(.xmas) .xmas-only{display:none !important}
+  .sleigh{position:absolute;left:0;top:18%;width:clamp(150px,16vw,240px);z-index:3;pointer-events:none;
+    transform:translateX(-30vw);animation:sleighfly 26s linear infinite;animation-delay:2.5s}
+  .sleigh .bob{animation:sleighbob 1.6s ease-in-out infinite}
+  .sleigh svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+  .sleigh .trail{animation:trail .8s ease-in-out infinite alternate}
+  @keyframes sleighfly{
+    0%{transform:translate(28vw,90px) rotate(-4deg);opacity:0}
+    4%{opacity:1}
+    30%{transform:translate(72vw,-10px) rotate(-8deg)}
+    42%{transform:translate(110vw,-70px) rotate(-10deg)}
+    100%{transform:translate(110vw,-70px) rotate(-10deg)}}
+  @keyframes sleighbob{50%{transform:translateY(-8px)}}
+  @keyframes trail{to{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.sleigh{display:none}}
+
+  #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  .pwrap{position:relative;flex:none;display:inline-block}
+  .hat{position:absolute;width:88%;left:20%;top:-26%;transform:rotate(9deg);transform-origin:32% 75%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+  .has-deco{position:relative;overflow:hidden}
+  .has-deco > .wrap{position:relative;z-index:1}
+  .deco{position:absolute;pointer-events:none;z-index:0;will-change:transform}
+  .twinkle{animation:tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes tw{50%{opacity:.45;transform:scale(.85)}}
+  .me{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+  .scene{width:100%;height:auto;display:block}
+  .choir{width:100%;max-width:440px;height:auto;display:block;margin-top:2rem}
+  .note{animation:notefloat 4s ease-in-out infinite}
+  .note.n2{animation-delay:-1.3s}.note.n3{animation-delay:-2.6s}
+  @keyframes notefloat{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-7px);opacity:.55}}
+  @media (prefers-reduced-motion:reduce){.note{animation:none}}
+
+  .lights circle{animation:blink 1.8s ease-in-out infinite}
+  .lights circle:nth-child(2n){animation-delay:.6s}.lights circle:nth-child(3n){animation-delay:1.2s}
+  @keyframes blink{50%{opacity:.35}}
+  .climb{animation:reach 3.2s ease-in-out infinite}
+  @keyframes reach{50%{transform:translate(3px,-5px) rotate(-3deg)}}
+  .steam{animation:steam 2.6s ease-in-out infinite;opacity:0}
+  .steam.s2{animation-delay:1.3s}
+  @keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-8px)}}
+  .flakes circle{animation:fall 7s linear infinite}
+  .flakes circle:nth-child(2n){animation-duration:9s;animation-delay:-3s}
+  .flakes circle:nth-child(3n){animation-duration:11s;animation-delay:-6s}
+  @keyframes fall{to{transform:translateY(380px)}}
+  @media (prefers-reduced-motion:reduce){
+    .twinkle,.lights circle,.climb,.steam,.flakes circle{animation:none}
+    .steam{opacity:.6}
+  }
+  @media (max-width:900px){ .me{grid-template-columns:1fr} .deco{display:none} }
+  @media (max-width:900px){
+    .stage{grid-template-columns:1fr;min-height:0;padding-bottom:2.5rem}
+    .viewer{order:-1;margin:0 calc(-1 * clamp(1.25rem,4vw,3rem));min-height:0;aspect-ratio:1/1;max-height:70vh}
+    .nav a{display:none}
+    .langs{border-left:0;margin-left:0;padding-left:0}
+    .domains,.craft,.project{grid-template-columns:1fr}
+    .log::before{left:4.6rem}
+    .log li{grid-template-columns:4.6rem minmax(0,1fr)}
+    .log .yr{font-size:.85rem;padding-right:1rem}
+    .log .yr .to{display:block}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="rat">
+      <path d="M-28 8C-50 13-64 2-60-14c.6-2.6 3.6-2.4 3.4.2C-58-4-48 6-28 3z" fill="var(--tail,#E3A9A0)"/>
+      <path d="M-32 6C-36-12-20-24 0-22c14 1 24 8 28 16 2 10-6 22-22 24H-20c-8-1-11-6-12-12z" fill="var(--fur)"/>
+      <ellipse cx="-17" cy="5" rx="13" ry="11" fill="var(--shade)"/>
+      <ellipse cx="2" cy="11" rx="17" ry="6" fill="var(--belly)"/>
+      <path d="M17-13c6-11 22-12 33-1l8 8c2 2 1 5-2 5l-16 4C27 6 16-1 17-13z" fill="var(--fur)"/>
+      <circle cx="25" cy="-21" r="8.5" fill="var(--fur)"/>
+      <circle cx="25.6" cy="-20.4" r="5.4" fill="var(--ear,#E8A9A2)"/>
+      <ellipse cx="45" cy="-2" rx="4.5" ry="2.6" fill="#E8A9A2" opacity=".45"/>
+      <circle cx="41" cy="-9" r="3" fill="var(--eye,#0B0F14)"/>
+      <circle cx="42" cy="-10.2" r="1" fill="#fff"/>
+      <circle cx="58" cy="-2" r="2.3" fill="#D9767A"/>
+      <path d="M54-1l15-6M54 0l16 0M54 1l14 6" stroke="#fff" stroke-width=".8" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="24" cy="18.5" rx="5.5" ry="2.6" fill="#E8A9A2"/>
+      <ellipse cx="-11" cy="19" rx="7.5" ry="3" fill="#E8A9A2"/>
+    </g>
+    <g id="rathat">
+      <path d="M17-25C19-46 44-54 58-42l-8 15z" fill="#C2402F"/>
+      <path d="M14-24c10-7 26-8 38-2" stroke="#F6F1E7" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <circle cx="60" cy="-43" r="5.5" fill="#F6F1E7"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="hero">
+  <canvas id="snow" class="xmas-only" aria-hidden="true"></canvas>
+  <div class="sleigh xmas-only" aria-hidden="true"><div class="bob">
+    <svg viewBox="0 0 260 120">
+      <g class="trail" fill="#EFE3C8">
+        <path d="M18 70l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/>
+        <circle cx="40" cy="58" r="2.2"/><circle cx="8" cy="52" r="1.6"/><circle cx="30" cy="86" r="1.8"/>
+        <path d="M54 80l1.5 3.5 3.5.5-2.6 2.2.8 3.6-3.2-1.9-3.2 1.9.8-3.6-2.6-2.2 3.5-.5z"/>
+        <circle cx="66" cy="66" r="1.4"/>
+      </g>
+      <!-- rotter i sleden -->
+      <use href="#rat" transform="translate(120 47) scale(.3)" style="--fur:#F4F1EA;--shade:#E6E1D7;--belly:#FFFFFF;--eye:#C0262D"/>
+      <use href="#rat" transform="translate(152 45) scale(.38)" style="--fur:#B58A63;--shade:#A27852;--belly:#D3B391"/>
+      <g transform="translate(188 42) scale(.46)"><use href="#rat" style="--fur:#5E4030;--shade:#4E3426;--belly:#7A5945;--ear:#C98A82"/><use href="#rathat"/></g>
+      <!-- sleden -->
+      <path d="M96 56h120c8 0 14 6 12 14l-4 12c-2 6-8 10-14 10H112c-10 0-18-8-18-18z" fill="#C2402F"/>
+      <path d="M96 56h120c8 0 14 6 12 14" fill="none" stroke="#9E3226" stroke-width="3"/>
+      <path d="M110 66h96" stroke="#E9B949" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+      <path d="M100 100h126c10 0 16-6 18-14" fill="none" stroke="#E9B949" stroke-width="4" stroke-linecap="round"/>
+      <path d="M124 92v8M206 92v8" stroke="#E9B949" stroke-width="3"/>
+    </svg>
+  </div></div>
+
+  <div class="wrap">
+    <div class="topbar">
+      <a class="mark" href="#">Jørn Skaarud Karlsen</a>
+      <nav class="nav" aria-label="Hovedmeny">
+        <a href="#fagfelt"><span lang="no">Fagfelt</span><span lang="en">Domains</span></a>
+        <a href="#erfaring"><span lang="no">Erfaring</span><span lang="en">Experience</span></a>
+        <a href="#kontakt"><span lang="no">Kontakt</span><span lang="en">Contact</span></a>
+        <a href="https://www.linkedin.com/in/j%C3%B8rn-skaarud-karlsen/" rel="me noopener" target="_blank">LinkedIn</a>
+        <div class="langs" role="group" aria-label="Språk / Language">
+          <button type="button" data-set="no" aria-pressed="true">NO</button>
+          <button type="button" data-set="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+
+    <div class="stage">
+      <div>
+        <p class="hello" lang="no">Hei, jeg heter</p><p class="hello" lang="en">Hi, I'm</p>
+        <h1><span>Jørn</span><span>Skaarud</span><span class="soft">Karlsen</span></h1>
+        <div class="intro">
+        <span class="pwrap"><img class="portrait" src="jorn.jpg" width="773" height="773" alt="Portrett av Jørn Skaarud Karlsen"><svg class="hat xmas-only" viewBox="0 0 80 60" aria-hidden="true"><path d="M8 44C14 22 34 6 58 10c6 1 10 8 8 14l-8 4C54 22 48 28 44 38z" fill="#C2402F"/><path d="M4 46c10-8 26-12 40-10 4 1 6 6 3 9-14-2-28 1-40 8-4-1-5-5-3-7z" fill="#F6F1E7"/><circle cx="62" cy="30" r="7" fill="#F6F1E7"/></svg></span>
+          <div>
+        <p class="lead" lang="no">Programvareutvikler med 20 års erfaring fra medisinsk teknologi, sertifisering, olje og gass og visualisering. Nå med KI som en naturlig del av verktøykassa.</p>
+        <p class="lead" lang="en">Software developer with 20 years of experience in medical technology, certification, oil &amp; gas and visualization. Now with AI as a natural part of the toolbox.</p>
+          </div>
+        </div>
+
+        <div class="console">
+          <p class="ctitle" lang="no">Prøv selv: 3D-visning av medisinske og geologiske data, beregnet direkte i nettleseren din.</p>
+          <p class="ctitle" lang="en">Try it: 3D visualization of medical and geological data, computed right in your browser.</p>
+          <div class="seg" role="group" aria-label="Datasett">
+            <button type="button" data-ds="0" aria-pressed="true"><span lang="no">Mikro-CT av bein</span><span lang="en">Bone micro-CT</span></button>
+            <button type="button" data-ds="1" aria-pressed="false"><span lang="no">Seismikk</span><span lang="en">Seismic</span></button>
+          </div>
+          <canvas class="tf" id="tf" width="800" height="192" tabindex="0"
+            aria-label="Overføringsfunksjon. Bruk piltastene: venstre og høyre velger punkt, opp og ned endrer synlighet."></canvas>
+          <div class="hint">
+            <span lang="no">Dra punktene for å bestemme hva som vises. Dra i volumet for å rotere.</span>
+            <span lang="en">Drag the points to choose what is shown. Drag the volume to rotate.</span>
+            <button type="button" id="reset"><span lang="no">Nullstill</span><span lang="en">Reset</span></button>
+          </div>
+        </div>
+      </div>
+
+      <figure class="viewer" style="margin-top:0;margin-bottom:0">
+        <canvas id="vol" role="img" aria-label="Et volum som raytraces i sanntid i nettleseren"></canvas>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main class="light">
+  <section class="has-deco">
+    <svg class="deco xmas-only" data-speed="-0.10" style="right:6%;top:5rem;width:180px" viewBox="0 0 120 130" aria-hidden="true"><g stroke="#0F1D27" stroke-width=".5" stroke-linejoin="round"><g transform="translate(60.0 20)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(50.0 34)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(70.0 34)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(40.0 48)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(60.0 48)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(80.0 48)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(30.0 62)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(50.0 62)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(70.0 62)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(90.0 62)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(20.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(40.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(60.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(80.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(100.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(60 92)"><path d="M0 0l10 5-10 5-10-5z" fill="#C9A27A"/><path d="M-10 5l10 5v12l-10-5z" fill="#8A6A4A"/><path d="M10 5l-10 5v12l10-5z" fill="#6E5238"/></g></g><circle cx="50" cy="52" r="3" fill="#C2402F"/><circle cx="72" cy="66" r="3" fill="#E9B949"/><circle cx="44" cy="80" r="3" fill="#2D5DB0"/><circle cx="78" cy="94" r="3" fill="#C2402F"/><circle cx="60" cy="40" r="3" fill="#E9B949"/><path d="M60 4l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#E9B949" class="twinkle"/></svg>
+    <div class="wrap">
+      <p class="statement" lang="no">Jeg har skrevet programvare i 20 år – for sykehus, for olje- og gassbransjen og for nettbaserte tjenester. <span class="q">Fellesnevneren er krevende systemer: regulerte krav, store datamengder og ytelse som betyr noe.</span></p>
+      <p class="statement" lang="en">I have written software for 20 years – for hospitals, for the oil &amp; gas industry and for online services. <span class="q">The common thread is demanding systems: regulatory requirements, large data and performance that matters.</span></p>
+      <div class="story" lang="no">
+        <p>Det startet med masteroppgaven min på Rikshospitalet i 2005: å legge 3D-bilder fra MR-skanneren rett inn i synsfeltet til kirurgen. Siden har jeg vært hekta på å gjøre det usynlige synlig – først i sykehus, så i seismikk dypt under havbunnen, og tilbake igjen til hjertet og ultralyden.</p>
+        <p>Det jeg liker best, er øyeblikket når noen ser dataene sine på en ny måte og sier «å, <em>der</em> er det». Det gjelder like mye for en kardiolog som for en geofysiker – og for kollegaen som endelig skjønner hvorfor testene feiler.</p>
+      </div>
+      <div class="story" lang="en">
+        <p>It started with my master's thesis at Rikshospitalet in 2005: placing 3D images from the MR scanner straight into the surgeon's field of view. Since then I have been hooked on making the invisible visible – first in hospitals, then in seismic deep below the seabed, and back again to the heart and ultrasound.</p>
+        <p>What I like best is the moment someone sees their data in a new way and says "oh, <em>there</em> it is". That goes for a cardiologist as much as for a geophysicist – and for the colleague who finally sees why the tests fail.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="fagfelt" class="has-deco" style="padding-top:0">
+    <div class="wrap">
+      <h2 lang="no">Hva jeg har jobbet med</h2>
+      <h2 lang="en">What I have worked on</h2>
+
+      <div class="domains">
+        <article class="domain">
+          <div class="ramp ct" aria-hidden="true"></div>
+          <h3 lang="no">Medisinsk teknologi</h3><h3 lang="en">Medical technology</h3>
+          <p lang="no">3D-visning av CT, MR og ultralyd hos Setred, også direkte fra ultralydskanneren. Tidligere utvidet virkelighet for MR-styrt kirurgi på Rikshospitalet.</p>
+          <p lang="en">3D visualization of CT, MR and ultrasound at Setred, including live from the ultrasound scanner. Earlier: augmented reality for MR-guided surgery at Rikshospitalet.</p>
+          <ul><li>Direct3D</li><li>C++</li><li>C#</li><li>CUDA</li><li>Blazor</li><li lang="no">Ultralyd</li><li lang="en">Ultrasound</li><li lang="no">Kliniske forsøk</li><li lang="en">Clinical trials</li></ul>
+        </article>
+        <article class="domain">
+          <div class="ramp seis" aria-hidden="true"></div>
+          <h3 lang="no">Olje og gass</h3><h3 lang="en">Oil &amp; gas</h3>
+          <p lang="no">Programvare for olje- og gasselskaper hos Kalkulo og Bluware: visning og analyse av seismikk og andre store 3D-data, og et VR-prosjekt.</p>
+          <p lang="en">Software for oil &amp; gas companies at Kalkulo and Bluware: viewing and analysing seismic and other large 3D data, and a VR project.</p>
+          <ul><li lang="no">Seismikk</li><li lang="en">Seismic</li><li>HueSpace</li><li>C++</li><li>Unity</li><li>React</li><li>TypeScript</li></ul>
+        </article>
+        <article class="domain">
+          <div class="ramp sys" aria-hidden="true"></div>
+          <h3 lang="no">Systemutvikling</h3><h3 lang="en">Software engineering</h3>
+          <p lang="no">Backend og web: servere, betalingsløsninger og sanntidskommunikasjon, webløsninger og automatisert bygg og test i Azure.</p>
+          <p lang="en">Backend and web: servers, payment solutions and real-time communication, web solutions and automated build and test in Azure.</p>
+          <ul><li>C#/.NET</li><li>ASP.NET</li><li>WebSocket</li><li>Azure DevOps</li><li>Python</li><li>Java</li></ul>
+        </article>
+      </div>
+
+      <div class="craft">
+        <div>
+          <h3 lang="no">Programvare som tåler en revisjon</h3><h3 lang="en">Software that survives an audit</h3>
+          <p lang="no">Jeg bygger kvaliteten inn i verktøyene: krav og risikoer henger sammen med koden, dokumentasjonen lages automatisk, og hver endring testes før den slippes inn.</p>
+          <p lang="en">I build quality into the tools: requirements and risks are linked to the code, documentation is generated, and every change is tested before it goes in.</p>
+          <div class="stds" aria-label="Standarder"><span>IEC 62304</span><span>ISO 13485</span><span>ISO 14971</span><span>ISO/IEC 27001</span><span>GDPR</span><span lang="no">Normen</span><span lang="en">Normen (NO)</span></div>
+        </div>
+        <div>
+          <h3 lang="no">KI i utviklingsarbeidet</h3><h3 lang="en">AI in development</h3>
+          <p lang="no">Jeg leder KI-agenter omtrent som et utviklingsteam: tydelige oppgaver, automatiske kontroller, en ekstra gjennomgang – og et menneske som godkjenner hver endring. Jeg har også laget interne verktøy der agentene legger fram testresultater og sporbarhet, slik at den som godkjenner ser bevisene samlet.</p>
+          <p lang="en">I lead AI agents much like an engineering team: clear tasks, automatic checks, a second review – and a human who approves every change. I have also built internal tooling where the agents present test results and traceability, so the reviewer sees all the evidence in one place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prosjekt" class="has-deco" style="background:var(--paper)">
+    <svg class="deco" data-speed="0.08" style="right:3%;top:3rem;width:150px;opacity:.5" viewBox="0 0 120 200" aria-hidden="true"><path d="M10 0 Q18 10 10 20 Q2 30 10 40 Q18 50 10 60 Q2 70 10 80 Q18 90 10 100 Q2 110 10 120 Q18 130 10 140 Q2 150 10 160 Q18 170 10 180 Q2 190 10 200" fill="none" stroke="#C2402F" stroke-width="1.6"/><path d="M30 0 Q38 10 30 20 Q22 30 30 40 Q38 50 30 60 Q22 70 30 80 Q38 90 30 100 Q22 110 30 120 Q38 130 30 140 Q22 150 30 160 Q38 170 30 180 Q22 190 30 200" fill="none" stroke="#2D5DB0" stroke-width="1.6"/><path d="M50 0 Q58 10 50 20 Q42 30 50 40 Q58 50 50 60 Q42 70 50 80 Q58 90 50 100 Q42 110 50 120 Q58 130 50 140 Q42 150 50 160 Q58 170 50 180 Q42 190 50 200" fill="none" stroke="#C2402F" stroke-width="1.6"/><path d="M70 0 Q78 10 70 20 Q62 30 70 40 Q78 50 70 60 Q62 70 70 80 Q78 90 70 100 Q62 110 70 120 Q78 130 70 140 Q62 150 70 160 Q78 170 70 180 Q62 190 70 200" fill="none" stroke="#2D5DB0" stroke-width="1.6"/><path d="M90 0 Q98 10 90 20 Q82 30 90 40 Q98 50 90 60 Q82 70 90 80 Q98 90 90 100 Q82 110 90 120 Q98 130 90 140 Q82 150 90 160 Q98 170 90 180 Q82 190 90 200" fill="none" stroke="#C2402F" stroke-width="1.6"/><path d="M110 0 Q118 10 110 20 Q102 30 110 40 Q118 50 110 60 Q102 70 110 80 Q118 90 110 100 Q102 110 110 120 Q118 130 110 140 Q102 150 110 160 Q118 170 110 180 Q102 190 110 200" fill="none" stroke="#2D5DB0" stroke-width="1.6"/></svg>
+    <div class="wrap project">
+      <div>
+        <h2 lang="no">Det jeg bygger ved siden av jobb</h2><h2 lang="en">What I build alongside work</h2>
+        <p class="sub" lang="no"><strong>En raytracer for enorme 3D-datasett,</strong> bygget på DirectX 12. Den viser alt fra medisinske bilder til seismikk og terreng jevnt og raskt, også når dataene er mange ganger større enn minnet på skjermkortet. Bare de delene du ser på, hentes inn. Resultatene sjekkes automatisk mot fasitbilder.</p>
+        <p class="sub next" lang="no"><strong>Neste steg:</strong> hele jordkloden med detaljerte data, der 3D-volumer kan plasseres hvor som helst.</p>
+        <ul class="facts" lang="no"><li>DirectX 12</li><li>Data langt større enn GPU-minnet</li><li>Automatisk verifisert</li><li>Medisin, seismikk og terreng</li></ul>
+        <p class="sub" lang="en"><strong>A raytracer for enormous 3D datasets,</strong> built on DirectX 12. It shows everything from medical images to seismic and terrain smoothly and quickly, even when the data is many times larger than the graphics card's memory. Only the parts you look at are loaded. Results are checked automatically against reference images.</p>
+        <p class="sub next" lang="en"><strong>Next:</strong> the whole globe with detailed data, where 3D volumes can be placed anywhere.</p>
+        <ul class="facts" lang="en"><li>DirectX 12</li><li>Data far larger than GPU memory</li><li>Automatically verified</li><li>Medicine, seismic and terrain</li></ul>
+        <p class="sub" lang="no"><strong>Et filformat for enorme 3D-data</strong> med effektiv tapsfri komprimering og høy ytelse, og egne kodeker som dekomprimeres direkte på skjermkortet. Data kan krypteres og signeres, strømmes fra disk eller skyen (Azure, Google Cloud og Amazon S3), oppdateres trygt fra flere steder samtidig, ta opp live og inneholde tidsvarierende (4D) volumer. Formatet fungerer også som cache.</p>
+        <p class="sub" lang="en"><strong>A file format for enormous 3D data</strong> with efficient lossless compression and high performance, including its own codecs decoded directly on the graphics card. Data can be encrypted and signed, streamed from disk or the cloud (Azure, Google Cloud and Amazon S3), safely updated by several writers and recorded live, and hold time-varying (4D) volumes. The format also works as a cache.</p>
+        <p class="sub" lang="no"><strong>Et verktøy for regulert programvareutvikling</strong> som holder krav, risikoer og tester samlet, slik at det blir enklere å vise hva som er testet og godkjent.</p>
+        <p class="sub" lang="en"><strong>A tool for regulated software development</strong> that keeps requirements, risks and tests together, so it is easier to show what has been tested and approved.</p>
+      </div>
+      <figure class="pipe-wrap">
+      <svg class="pipe" viewBox="0 20 640 190" role="img" aria-labelledby="pipeT">
+        <title id="pipeT">Dataflyt: lagring med komprimering og kryptering, videre til cache, og til slutt raytracing på GPU</title>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5C6E7A"/></marker></defs>
+        <g transform="translate(20,40)">
+          <rect width="170" height="150" rx="12" fill="#13212C"/>
+          <g fill="#2D5DB0">
+            <rect x="18" y="18" width="22" height="22" rx="3"/><rect x="46" y="18" width="22" height="22" rx="3"/><rect x="74" y="18" width="22" height="22" rx="3"/><rect x="102" y="18" width="22" height="22" rx="3"/><rect x="130" y="18" width="22" height="22" rx="3"/>
+            <rect x="18" y="46" width="22" height="22" rx="3"/><rect x="46" y="46" width="22" height="22" rx="3"/><rect x="74" y="46" width="22" height="22" rx="3" fill="#C2402F"/><rect x="102" y="46" width="22" height="22" rx="3"/><rect x="130" y="46" width="22" height="22" rx="3"/>
+            <rect x="18" y="74" width="22" height="22" rx="3"/><rect x="46" y="74" width="22" height="22" rx="3" fill="#C2402F"/><rect x="74" y="74" width="22" height="22" rx="3" fill="#C2402F"/><rect x="102" y="74" width="22" height="22" rx="3"/><rect x="130" y="74" width="22" height="22" rx="3"/>
+          </g>
+          <text x="18" y="124" fill="#EDF1F3" font-size="15" font-weight="700" lang="no">Lagring</text><text x="18" y="124" fill="#EDF1F3" font-size="15" font-weight="700" lang="en">Storage</text>
+          <text x="18" y="141" fill="#93A6B3" font-size="12" lang="no">komprimert, kryptert</text><text x="18" y="141" fill="#93A6B3" font-size="12" lang="en">compressed, encrypted</text>
+        </g>
+        <path d="M200 115H246" stroke="#5C6E7A" stroke-width="2" marker-end="url(#ar)"/>
+        <g transform="translate(255,65)">
+          <rect width="136" height="100" rx="12" fill="#EDF1F3" stroke="#CBD5DB"/>
+          <g fill="#C2402F"><rect x="18" y="18" width="22" height="22" rx="3"/><rect x="46" y="18" width="22" height="22" rx="3"/><rect x="74" y="18" width="22" height="22" rx="3"/></g>
+          <text x="18" y="66" fill="#13212C" font-size="15" font-weight="700">Cache</text>
+          <text x="18" y="83" fill="#5C6E7A" font-size="11" lang="no">blokkene som trengs</text><text x="18" y="83" fill="#5C6E7A" font-size="12" lang="en">bricks in use</text>
+        </g>
+        <path d="M395 115H441" stroke="#5C6E7A" stroke-width="2" marker-end="url(#ar)"/>
+        <g transform="translate(450,40)">
+          <rect width="170" height="150" rx="12" fill="#0F1D27"/>
+          <circle cx="98" cy="58" r="38" fill="none" stroke="#EFE3C8" stroke-width="2" opacity=".35"/>
+          <circle cx="98" cy="58" r="24" fill="#EFE3C8" opacity=".9"/>
+          <path d="M14 30L76 50M14 58L74 58M14 86L76 66" stroke="#EFE3C8" stroke-width="1.5" opacity=".6"/>
+          <text x="18" y="124" fill="#EDF1F3" font-size="15" font-weight="700">GPU</text>
+          <text x="18" y="141" fill="#93A6B3" font-size="12">raytracing</text>
+        </g>
+
+      </svg>
+      <p class="pipe-cap" lang="no">Bare blokkene som strålene treffer, hentes inn – derfor kan volumet være større enn minnet.</p><p class="pipe-cap" lang="en">Only the bricks the rays hit are loaded – so the volume can be larger than memory.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section id="erfaring" class="has-deco">
+    <svg class="deco" data-speed="-0.06" style="right:4%;top:4rem;width:200px;opacity:.5" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#93A6B3" stroke-width="1.2"><path d="M86 100 C86 87.4 109.8 85.3 114 98.6 C115.4 111.2 91.6 115.4 86 100z"/><path d="M74 100 C74 76.6 118.2 72.7 126 97.4 C128.6 120.8 84.4 128.6 74 100z"/><path d="M62 100 C62 65.8 126.6 60.1 138 96.2 C141.8 130.4 77.2 141.8 62 100z"/><path d="M50 100 C50 55.0 135.0 47.5 150 95.0 C155.0 140.0 70.0 155.0 50 100z"/><path d="M38 100 C38 44.199999999999996 143.4 34.89999999999999 162 93.8 C168.2 149.6 62.800000000000004 168.2 38 100z"/><path d="M26 100 C26 33.39999999999999 151.8 22.299999999999997 174 92.6 C181.4 159.2 55.6 181.4 26 100z"/><path d="M14 100 C14 22.599999999999994 160.2 9.700000000000003 186 91.4 C194.60000000000002 168.8 48.4 194.60000000000002 14 100z"/></g></svg>
+    <div class="wrap">
+      <h2 lang="no">Erfaring</h2><h2 lang="en">Experience</h2>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:#D9B98A"></i><span lang="no">Medisin</span><span lang="en">Medicine</span></span>
+        <span><i style="background:var(--seis-red)"></i><span lang="no">Olje og gass</span><span lang="en">Oil &amp; gas</span></span>
+        <span><i style="background:#8a9aa5"></i><span lang="no">Annet</span><span lang="en">Other</span></span>
+      </div>
+      <div class="log">
+        <ol>
+          <li class="med"><span class="yr">2021 –</span><div class="body"><h3>Setred Medical Technology</h3>
+            <p class="role">Senior Scientific Programmer, Rendering Lead</p>
+            <p class="d" lang="no">Rendering Lead for selskapets medisinske 3D-visning, utvikling etter standarder for medisinsk programvare, og utvikling med KI-agenter under menneskelig godkjenning.</p>
+            <p class="d" lang="en">Rendering Lead for the company's medical 3D visualization, development under medical-software standards, and development with AI agents under human approval.</p></div></li>
+          <li class="geo"><span class="yr">2011 <span class="to">– 2020</span></span><div class="body"><h3>Kalkulo / Bluware</h3>
+            <p class="role">Senior Scientific Programmer</p>
+            <p class="d" lang="no">Olje og gass og energisektoren: volumdata, seismikk, HueSpace-plugins, React og TypeScript. Utviklet også Setreds medisinske 3D-visningsprogram, med live strømming av 3D/4D-ultralyd fra skanneren, opptak og avspilling. VR i Unity. Valgt verneombud.</p>
+            <p class="d" lang="en">Oil &amp; gas and energy: volumetric data, seismic, HueSpace plugins, React and TypeScript. Also co-developed Setred's medical 3D visualization application, with live streaming of 3D/4D ultrasound from the scanner, recording and playback. VR in Unity. Elected safety representative.</p></div></li>
+          <li class="web"><span class="yr">2009 <span class="to">– 2011</span></span><div class="body"><h3>MilesAhead / Aspiro</h3>
+            <p class="role">Senior Developer</p>
+            <p class="d" lang="no">Serverprogramvare, betalingsintegrasjoner og sanntidskommunikasjon.</p>
+            <p class="d" lang="en">Server software, payment integrations and real-time communication.</p></div></li>
+          <li class="med"><span class="yr">2005 <span class="to">– 2009</span></span><div class="body"><h3>Rikshospitalet og Medinnova / Setred</h3>
+            <p class="role" lang="no">Forskningsprogrammerer og programmerer</p><p class="role" lang="en">Research Programmer and Programmer</p>
+            <p class="d" lang="no">Utvidet virkelighet for MR-styrt kirurgi, programvare for 3D-skjermer og kliniske forsøk.</p>
+            <p class="d" lang="en">Augmented reality for MR-guided surgery, software for 3D displays and clinical trials.</p></div></li>
+          <li class="med"><span class="yr">2005</span><div class="body"><h3>NTNU</h3>
+            <p class="role" lang="no">Sivilingeniør i datateknikk, visualisering</p><p class="role" lang="en">MSc Computer Science, visualization</p>
+            <p class="d" lang="no">Masteroppgave om utvidet virkelighet for MR-styrt kirurgi.</p>
+            <p class="d" lang="en">Thesis on augmented reality for MR-guided surgery.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section id="meg" style="padding-top:0">
+    <div class="wrap">
+      <div class="me">
+        <div class="me-text">
+        <h2 lang="no">Utenom jobben</h2><h2 lang="en">Outside work</h2>
+
+        <p class="statement" lang="no">Mesteparten av tiden går til familien – kona, datteren vår og rottene Småen, Tassen og Bamse. Ellers synger jeg tenor i <a href="https://www.osloglobalchoir.com" target="_blank" rel="noopener">Oslo Global Choir</a> og klatrer to–tre ganger i uka. <span class="q">Jeg trives med folk – både rundt et kodeproblem og på buldreveggen.</span></p>
+        <p class="statement" lang="en">Most of my time goes to my family – my wife, our daughter and our rats Småen, Tassen and Bamse. I also sing tenor in <a href="https://www.osloglobalchoir.com" target="_blank" rel="noopener">Oslo Global Choir</a> and climb two or three times a week. <span class="q">I enjoy people – around a code problem as much as at the bouldering wall.</span></p>
+        <svg class="choir" viewBox="20 -4 270 176" role="img" aria-labelledby="choirT">
+          <title id="choirT">Tegning: et kor som synger, med Jørn i nisselue på bakerste rad</title>
+          <rect x="20" y="150" width="270" height="22" rx="6" fill="#DDE3E8"/>
+          <path d="M29 124C29 86 37 79 52 79S75 86 75 124z" fill="#4F9D69"/><circle cx="52" cy="62" r="12.5" fill="#E0AC86"/><circle cx="52" cy="47" r="5.5" fill="#3B2A20"/><path d="M39.5 62C39 46 65 46 64.5 62C60 54 44 54 39.5 62z" fill="#3B2A20"/><circle cx="47.4" cy="61" r="1.3" fill="#13212C"/><circle cx="56.6" cy="61" r="1.3" fill="#13212C"/><circle cx="45" cy="66" r="2.4" fill="#E58C8A" opacity=".35"/><circle cx="59" cy="66" r="2.4" fill="#E58C8A" opacity=".35"/><ellipse cx="52" cy="68" rx="2.4" ry="3" fill="#5A2424"/><path d="M79 120C79 82 87 75 102 75S125 82 125 120z" fill="#1F2A33"/><circle cx="102" cy="58" r="12.5" fill="#EBC0A0"/><path d="M93 62C94 71 110 71 111 62C107 67 97 67 93 62z" fill="#A98656" opacity=".55"/><path d="M89.5 57C88 46 93 42 96 43l1-4 3 3 3-4 2 4 4-3 0 4c4 1 6 6 5 13C109 50 96 49 89.5 57z" fill="#B98A55"/><circle cx="97.4" cy="57" r="1.3" fill="#13212C"/><circle cx="106.6" cy="57" r="1.3" fill="#13212C"/><g fill="none" stroke="#2F6E55" stroke-width="1.6"><rect x="92.5" y="54" width="8" height="5.5" rx="1.2"/><rect x="103.5" y="54" width="8" height="5.5" rx="1.2"/><path d="M100.5 56h3"/></g><circle cx="95" cy="62" r="2.4" fill="#E58C8A" opacity=".35"/><circle cx="109" cy="62" r="2.4" fill="#E58C8A" opacity=".35"/><ellipse cx="102" cy="64" rx="2.4" ry="3" fill="#5A2424"/><g class="xmas-only"><path d="M89 50C90 28 116 22 128 36l-9 9z" fill="#C2402F"/><path d="M87 51c9-6 21-7 30-2" stroke="#F6F1E7" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="129" cy="37" r="4.5" fill="#F6F1E7"/></g><path d="M129 124C129 86 137 79 152 79S175 86 175 124z" fill="#2D5DB0"/><circle cx="141" cy="64" r="5" fill="#1E1612"/><circle cx="142" cy="55" r="5" fill="#1E1612"/><circle cx="148" cy="50" r="5" fill="#1E1612"/><circle cx="156" cy="50" r="5" fill="#1E1612"/><circle cx="162" cy="55" r="5" fill="#1E1612"/><circle cx="163" cy="64" r="5" fill="#1E1612"/><circle cx="140" cy="72" r="5" fill="#1E1612"/><circle cx="164" cy="72" r="5" fill="#1E1612"/><circle cx="152" cy="62" r="12.5" fill="#7A5038"/><circle cx="147.4" cy="61" r="1.3" fill="#13212C"/><circle cx="156.6" cy="61" r="1.3" fill="#13212C"/><circle cx="145" cy="66" r="2.4" fill="#E58C8A" opacity=".35"/><circle cx="159" cy="66" r="2.4" fill="#E58C8A" opacity=".35"/><ellipse cx="152" cy="68" rx="2.4" ry="3" fill="#5A2424"/><path d="M179 120C179 82 187 75 202 75S225 82 225 120z" fill="#E9B949"/><path d="M189 72C186 54 190 43 202 43S218 54 215 72L211 72C212 60 210 52 202 51S192 60 193 72z" fill="#8A5A33"/><circle cx="202" cy="58" r="12.5" fill="#F1C7A3"/><circle cx="197.4" cy="57" r="1.3" fill="#13212C"/><circle cx="206.6" cy="57" r="1.3" fill="#13212C"/><circle cx="195" cy="62" r="2.4" fill="#E58C8A" opacity=".35"/><circle cx="209" cy="62" r="2.4" fill="#E58C8A" opacity=".35"/><ellipse cx="202" cy="64" rx="2.4" ry="3" fill="#5A2424"/><path d="M229 124C229 86 237 79 252 79S275 86 275 124z" fill="#8E6BB0"/><circle cx="252" cy="62" r="12.5" fill="#B9805A"/><path d="M239.5 61C239 45 265 45 264.5 61C259 53 245 53 239.5 61z" fill="#2A1E18"/><circle cx="247.4" cy="61" r="1.3" fill="#13212C"/><circle cx="256.6" cy="61" r="1.3" fill="#13212C"/><circle cx="245" cy="66" r="2.4" fill="#E58C8A" opacity=".35"/><circle cx="259" cy="66" r="2.4" fill="#E58C8A" opacity=".35"/><ellipse cx="252" cy="68" rx="2.4" ry="3" fill="#5A2424"/><path d="M54 166C54 128 62 121 77 121S100 128 100 166z" fill="#C2402F"/><path d="M64 118C61 100 65 89 77 89S93 100 90 118L86 118C87 106 85 98 77 97S67 106 68 118z" fill="#E2C27A"/><circle cx="77" cy="104" r="12.5" fill="#F1C7A3"/><circle cx="72.4" cy="103" r="1.3" fill="#13212C"/><circle cx="81.6" cy="103" r="1.3" fill="#13212C"/><circle cx="70" cy="108" r="2.4" fill="#E58C8A" opacity=".35"/><circle cx="84" cy="108" r="2.4" fill="#E58C8A" opacity=".35"/><ellipse cx="77" cy="110" rx="2.4" ry="3" fill="#5A2424"/><rect x="62" y="133" width="30" height="19" rx="2.5" fill="#13212C" transform="rotate(-4 77 142)"/><ellipse cx="63" cy="148" rx="4" ry="3" fill="#F1C7A3"/><ellipse cx="91" cy="146" rx="4" ry="3" fill="#F1C7A3"/><path d="M104 170C104 132 112 125 127 125S150 132 150 170z" fill="#5E8FA8"/><circle cx="127" cy="108" r="12.5" fill="#B9805A"/><path d="M114.5 107C114 91 140 91 139.5 107C134 99 120 99 114.5 107z" fill="#1E1612"/><circle cx="122.4" cy="107" r="1.3" fill="#13212C"/><circle cx="131.6" cy="107" r="1.3" fill="#13212C"/><circle cx="120" cy="112" r="2.4" fill="#E58C8A" opacity=".35"/><circle cx="134" cy="112" r="2.4" fill="#E58C8A" opacity=".35"/><ellipse cx="127" cy="114" rx="2.4" ry="3" fill="#5A2424"/><rect x="112" y="137" width="30" height="19" rx="2.5" fill="#13212C" transform="rotate(-4 127 146)"/><ellipse cx="113" cy="152" rx="4" ry="3" fill="#B9805A"/><ellipse cx="141" cy="150" rx="4" ry="3" fill="#B9805A"/><path d="M154 166C154 128 162 121 177 121S200 128 200 166z" fill="#D98C5F"/><circle cx="177" cy="104" r="12.5" fill="#E0AC86"/><circle cx="177" cy="89" r="5.5" fill="#5A3A28"/><path d="M164.5 104C164 88 190 88 189.5 104C185 96 169 96 164.5 104z" fill="#5A3A28"/><circle cx="172.4" cy="103" r="1.3" fill="#13212C"/><circle cx="181.6" cy="103" r="1.3" fill="#13212C"/><circle cx="170" cy="108" r="2.4" fill="#E58C8A" opacity=".35"/><circle cx="184" cy="108" r="2.4" fill="#E58C8A" opacity=".35"/><ellipse cx="177" cy="110" rx="2.4" ry="3" fill="#5A2424"/><rect x="162" y="133" width="30" height="19" rx="2.5" fill="#13212C" transform="rotate(-4 177 142)"/><ellipse cx="163" cy="148" rx="4" ry="3" fill="#E0AC86"/><ellipse cx="191" cy="146" rx="4" ry="3" fill="#E0AC86"/><path d="M204 170C204 132 212 125 227 125S250 132 250 170z" fill="#3E6B58"/><path d="M214 122C211 104 215 93 227 93S243 104 240 122L236 122C237 110 235 102 227 101S217 110 218 122z" fill="#2E201A"/><circle cx="227" cy="108" r="12.5" fill="#F1C7A3"/><circle cx="222.4" cy="107" r="1.3" fill="#13212C"/><circle cx="231.6" cy="107" r="1.3" fill="#13212C"/><circle cx="220" cy="112" r="2.4" fill="#E58C8A" opacity=".35"/><circle cx="234" cy="112" r="2.4" fill="#E58C8A" opacity=".35"/><ellipse cx="227" cy="114" rx="2.4" ry="3" fill="#5A2424"/><rect x="212" y="137" width="30" height="19" rx="2.5" fill="#13212C" transform="rotate(-4 227 146)"/><ellipse cx="213" cy="152" rx="4" ry="3" fill="#F1C7A3"/><ellipse cx="241" cy="150" rx="4" ry="3" fill="#F1C7A3"/>
+          <g class="note n1" fill="#13212C"><ellipse cx="40" cy="22" rx="4.2" ry="3.2" transform="rotate(-20 40 22)"/><path d="M43.6 21v-16c3 2 7 4 6 9" fill="none" stroke="#13212C" stroke-width="1.8" stroke-linecap="round"/></g><g class="note n2" fill="#13212C"><ellipse cx="150" cy="24" rx="4.2" ry="3.2" transform="rotate(-20 150 24)"/><ellipse cx="162" cy="21" rx="4.2" ry="3.2" transform="rotate(-20 162 21)"/><path d="M153.6 23v-15l12-3v15" fill="none" stroke="#13212C" stroke-width="1.8"/><path d="M153.6 8l12-3v3.5l-12 3z"/></g><g class="note n3" fill="#13212C"><ellipse cx="270" cy="26" rx="4.2" ry="3.2" transform="rotate(-20 270 26)"/><path d="M273.6 25v-16c3 2 7 4 6 9" fill="none" stroke="#13212C" stroke-width="1.8" stroke-linecap="round"/></g>
+          <text class="ratname" x="100" y="14" text-anchor="middle" style="font-size:15px;fill:var(--ink)">tenor</text>
+        </svg>
+        </div>
+        <svg class="scene" viewBox="0 -24 420 404" role="img" aria-labelledby="sceneT">
+          <title id="sceneT">Tegning av våre tre rotter på en buldrevegg: Bamse klatrer, Tassen sitter på toppen og Småen drikker kakao på matta</title>
+          <defs>
+            <linearGradient id="wallG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22374A"/><stop offset="1" stop-color="#16283A"/></linearGradient>
+            <pattern id="bolts" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="1.6" fill="#3A5167"/></pattern>
+          </defs>
+          <path d="M70 40 L392 22 L410 318 L52 330 Z" fill="url(#wallG)"/>
+          <path d="M70 40 L392 22 L410 318 L52 330 Z" fill="url(#bolts)"/>
+          <g>
+            <path d="M120 92c10-8 26-6 30 4 3 8-8 12-18 12s-20-8-12-16z" fill="#E9B949"/>
+            <path d="M300 70c8-6 22-2 22 8s-14 12-22 8-6-12 0-16z" fill="#4F9D69"/>
+            <path d="M196 214c12-6 28 0 26 10-2 9-18 10-26 6-8-4-8-12 0-16z" fill="#2D5DB0"/>
+            <path d="M330 196c6-8 20-8 22 2 2 8-10 14-18 12-8-2-9-8-4-14z" fill="#C2402F"/>
+            <path d="M104 236c8-8 22-6 24 4 1 8-12 12-20 10s-10-8-4-14z" fill="#EFE3C8"/>
+            <path d="M262 266c10-4 22 2 20 10s-16 10-22 6-6-12 2-16z" fill="#E9B949"/>
+            <path d="M152 150c6-6 18-4 18 4s-10 10-16 8-7-8-2-12z" fill="#C2402F"/>
+          </g>
+          <g class="xmas-only">
+            <path d="M60 46 Q140 70 226 40 T400 30" fill="none" stroke="#0C1720" stroke-width="2"/>
+            <g class="lights">
+              <circle cx="84" cy="54" r="5" fill="#E9B949"/><circle cx="118" cy="60" r="5" fill="#C2402F"/>
+              <circle cx="152" cy="59" r="5" fill="#4F9D69"/><circle cx="186" cy="52" r="5" fill="#2D5DB0"/>
+              <circle cx="222" cy="42" r="5" fill="#E9B949"/><circle cx="262" cy="36" r="5" fill="#C2402F"/>
+              <circle cx="300" cy="40" r="5" fill="#4F9D69"/><circle cx="340" cy="38" r="5" fill="#2D5DB0"/>
+              <circle cx="376" cy="31" r="5" fill="#E9B949"/>
+            </g>
+          </g>
+          <g transform="translate(226 168) rotate(-34) scale(.9)"><g class="climb">
+            <use href="#rat" style="--fur:#5E4030;--shade:#4E3426;--belly:#7A5945;--ear:#C98A82"/>
+            <use href="#rathat" class="xmas-only"/>
+          </g></g>
+          <text class="ratname" x="246" y="226">Bamse</text>
+          <use href="#rat" transform="translate(328 14) scale(.62)" style="--fur:#B58A63;--shade:#A27852;--belly:#D3B391"/>
+          <text class="ratname" x="390" y="70" text-anchor="end">Tassen</text>
+          <rect x="40" y="328" width="340" height="40" rx="10" fill="#C2402F"/>
+          <rect x="40" y="342" width="340" height="8" fill="#9E3226"/>
+          <use href="#rat" transform="translate(96 319) scale(.48)" style="--fur:#F4F1EA;--shade:#E6E1D7;--belly:#FFFFFF;--eye:#C0262D"/>
+          <text class="ratname" x="150" y="296">Småen</text>
+          <g transform="translate(126 314)">
+            <rect x="0" y="0" width="12" height="13" rx="3" fill="#EFE3C8"/><path d="M12 3 q6 3 0 7" fill="none" stroke="#EFE3C8" stroke-width="2.2"/>
+            <path class="steam" d="M4 -3 q-4 -6 0 -12 q4 -6 0 -12" fill="none" stroke="#93A6B3" stroke-width="2" stroke-linecap="round"/>
+            <path class="steam s2" d="M9 -3 q-4 -6 0 -12 q4 -6 0 -12" fill="none" stroke="#93A6B3" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <g class="flakes xmas-only" fill="#FFFFFF">
+            <circle cx="120" cy="20" r="2.2"/><circle cx="200" cy="0" r="1.6"/><circle cx="270" cy="12" r="2"/><circle cx="360" cy="4" r="1.6"/><circle cx="160" cy="6" r="1.4"/><circle cx="310" cy="0" r="2.2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <h2 lang="no">Trenger dere en erfaren utvikler, arkitekt eller tech lead?</h2>
+    <h2 lang="en">Need an experienced developer, architect or tech lead?</h2>
+    <p class="sub" lang="no">Jeg er tilgjengelig for konsulentoppdrag fra mars 2027, og åpen for faste roller som arkitekt eller teknisk leder. Jeg holder til i Oslo.</p>
+    <p class="sub" lang="en">I am available for consulting from March 2027, and open to permanent roles as an architect or technical lead. Based in Oslo.</p>
+    <p class="sign" lang="no">Jeg tar gjerne en kakao eller gløgg og en prat – Jørn</p><p class="sign" lang="en">Happy to share a hot chocolate or mulled wine and a chat – Jørn</p>
+    <div class="actions">
+      <a class="btn" href="mailto:jornskaa@gmail.com"><span lang="no">Send meg en e-post</span><span lang="en">Send me an email</span></a>
+      <span class="mail">jornskaa@gmail.com</span>
+      <a class="btn ghost" href="https://www.linkedin.com/in/j%C3%B8rn-skaarud-karlsen/" rel="me noopener" target="_blank">LinkedIn</a>
+    </div>
+    <footer><span>© 2026 Jørn Skaarud Karlsen<span class="xmas-only" lang="no"> · God jul!</span><span class="xmas-only" lang="en"> · Merry Christmas!</span></span><span lang="no">Volumet øverst er raytracet i nettleseren din.</span><span lang="en">The volume at the top is raytraced in your browser.</span></footer>
+  </div>
+</section>
+
+<script>
+/* ---------- språk ---------- */
+const setLang = l => {
+  document.documentElement.dataset.lang = l; document.documentElement.lang = l;
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l));
+  try { localStorage.setItem('lang', l); } catch {}
+};
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+try { const s = localStorage.getItem('lang'); if (s) setLang(s); else if (!/^(nb|nn|no)/i.test(navigator.language)) setLang('en'); } catch {}
+
+/* ---------- overføringsfunksjoner: tetthet x, opasitet a, farge c ---------- */
+const PRESETS = [
+  [ {x:0.00,a:0.00,c:[60,30,30]}, {x:0.24,a:0.00,c:[190,70,60]}, {x:0.27,a:0.035,c:[200,80,66]},
+    {x:0.40,a:0.00,c:[220,140,110]}, {x:0.66,a:0.00,c:[236,214,180]}, {x:0.71,a:0.95,c:[240,226,198]},
+    {x:1.00,a:1.00,c:[255,250,240]} ],
+  [ {x:0.00,a:1.00,c:[24,52,130]}, {x:0.30,a:1.00,c:[120,160,220]}, {x:0.50,a:1.00,c:[236,236,232]},
+    {x:0.70,a:1.00,c:[222,128,100]}, {x:0.92,a:1.00,c:[170,40,34]}, {x:1.00,a:1.00,c:[255,214,80]} ]
+];
+const clone = p => p.map(q => ({...q, c:[...q.c]}));
+let ds = 0;
+const pts = PRESETS.map(clone);
+
+function buildLUT(p) {
+  const lut = new Uint8Array(256 * 4);
+  for (let i = 0; i < 256; i++) {
+    const x = i / 255; let k = 0;
+    while (k < p.length - 2 && x > p[k + 1].x) k++;
+    const A = p[k], B = p[k + 1], t = Math.min(1, Math.max(0, (x - A.x) / Math.max(1e-5, B.x - A.x)));
+    for (let j = 0; j < 3; j++) lut[i * 4 + j] = A.c[j] + (B.c[j] - A.c[j]) * t;
+    lut[i * 4 + 3] = 255 * (A.a + (B.a - A.a) * t);
+  }
+  return lut;
+}
+
+/* ---------- WebGL-raymarcher ---------- */
+const vol = document.getElementById('vol');
+const gl = vol.getContext('webgl', {premultipliedAlpha:true, antialias:false});
+let redraw = () => {}, uploadLUT = () => {};
+if (gl) {
+  const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}';
+  const FS = `precision highp float;
+  uniform vec2 R; uniform float A, E, M; uniform sampler2D T;
+  float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+  float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+    return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
+               mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+  float fbm(vec3 p){return .55*n(p)+.3*n(p*2.03+7.)+.15*n(p*4.11+3.);}
+  float ridge(vec3 p){return 1.-abs(2.*n(p)-1.);}
+  // Mikro-CT av en beinkjerne: trabekulært beinvev (tynne plater og staver) med marg imellom
+  float bone(vec3 p){
+    float r=length(p.xz);
+    if(r>.6||abs(p.y)>.72) return -1.;
+    float f=.62*ridge(p*4.6)+.38*ridge(p*9.3+3.1);
+    float d=.25+.75*smoothstep(.62,.92,f);
+    return d;}
+  // Seismisk kube: refleksjonslag med varierende amplitude, en forkastning og en gasslinse
+  float seis(vec3 p){
+    vec3 b=abs(p); if(max(b.x,max(b.y,b.z))>.6) return -1.;
+    if(p.x>-.02&&p.z>-.02&&p.y>.1) return -1.;
+    float side=step(.05,dot(p,normalize(vec3(1.,.2,.5))));
+    float y=p.y+.09*fbm(p*vec3(1.3,0.,1.3)+2.)+.07*p.x-side*.06;
+    float a=.5*sin(y*68.)+.32*sin(y*37.+1.3)+.18*sin(y*121.+.7);
+    a*=.25+.75*n(vec3(p.x*2.2,y*11.,p.z*2.2));
+    float d=.5+.5*clamp(a*1.25,-1.,1.);
+    float g=length((p-vec3(-.28,.02,-.25))*vec3(1.9,13.,1.9));
+    d=mix(d,1.,1.-smoothstep(.55,1.,g));
+    return d;}
+  float dens(vec3 p){return M<.5?bone(p):seis(p);}
+  void main(){
+    vec2 uv=(gl_FragCoord.xy*2.-R)/min(R.x,R.y);
+    float ca=cos(A),sa=sin(A),ce=cos(E),se=sin(E);
+    mat3 Ry=mat3(ca,0,-sa,0,1,0,sa,0,ca), Rx=mat3(1,0,0,0,ce,se,0,-se,ce);
+    mat3 Rm=Ry*Rx;
+    vec3 ro=Rm*vec3(0,0,2.6), rd=Rm*normalize(vec3(uv*.5,-1.));
+    float b=dot(ro,rd), c=dot(ro,ro)-1.05, disc=b*b-c;
+    if(disc<0.){gl_FragColor=vec4(0);return;}
+    float t0=-b-sqrt(disc), t1=-b+sqrt(disc);
+    float st=M<.5?.007:.006;
+    float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*st; // stabil, jevn jitter
+    bool hit=false;
+    vec3 L=normalize(Rm*vec3(.45,.75,.5));
+    vec4 acc=vec4(0);
+    float first=-1.;
+    for(int i=0;i<340;i++){
+      float t=t0+j+float(i)*st; if(t>t1) break;
+      vec3 p=ro+rd*t; float d=dens(p); if(d<0.) continue;
+      vec4 s=texture2D(T,vec2(d,.5));
+      if(s.a<.003) continue;
+      if(!hit && s.a>.5){                       // første faste treff: finn overflaten nøyaktig
+        hit=true; float lo=t-st, hi=t;
+        for(int k=0;k<7;k++){ float m=.5*(lo+hi); float dm=dens(ro+rd*m);
+          float am=dm<0.?0.:texture2D(T,vec2(dm,.5)).a; if(am>.5) hi=m; else lo=m; }
+        t=hi; p=ro+rd*t; d=max(dens(p),0.); s=texture2D(T,vec2(d,.5)); s.a=1.;
+      }
+      if(first<0.) first=t;
+      float lit=1.;
+      if(M<.5){
+        float e=.012;
+        vec3 g=vec3(dens(p+vec3(e,0,0))-dens(p-vec3(e,0,0)),
+                    dens(p+vec3(0,e,0))-dens(p-vec3(0,e,0)),
+                    dens(p+vec3(0,0,e))-dens(p-vec3(0,0,e)));
+        float gm=length(g);
+        if(gm>1e-4){
+          vec3 N=-g/gm; if(dot(N,rd)>0.) N=-N;
+          float dif=max(dot(N,L),0.), rim=pow(1.-abs(dot(N,-rd)),3.);
+          float spec=pow(max(dot(reflect(-L,N),-rd),0.),24.);
+          lit=.28+.85*dif+.35*spec+.25*rim;
+        }
+        lit*=exp(-1.1*(t-first));               // dybdedemping gir romfølelse
+      } else {
+        vec3 q=abs(p)/.6;                         // flat skyggelegging per side av kuben
+        float side2=q.x>q.y&&q.x>q.z?.86:(q.y>q.z?1.:.72);
+        lit=side2;
+      }
+      float a=1.-pow(1.-s.a,st/.01);
+      acc.rgb+=(1.-acc.a)*a*s.rgb*lit; acc.a+=(1.-acc.a)*a;
+      if(acc.a>.98) break;}
+    gl_FragColor=acc;}`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(pr);
+  if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    uploadLUT = () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, buildLUT(pts[ds]));
+    const U = n => gl.getUniformLocation(pr, n);
+    const uR = U('R'), uA = U('A'), uE = U('E'), uM = U('M');
+    gl.uniform1i(U('T'), 0);
+
+    let scale = 0.8;
+    const resize = () => {
+      const r = vol.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      vol.width = Math.max(64, Math.round(r.width * dpr * scale));
+      vol.height = Math.max(64, Math.round(r.height * dpr * scale));
+    };
+    let az = 0.6, el = -0.35, dirty = true;
+    redraw = () => { dirty = true; };
+    new ResizeObserver(() => { resize(); dirty = true; }).observe(vol);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const draw = () => {
+      gl.viewport(0, 0, vol.width, vol.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(uR, vol.width, vol.height); gl.uniform1f(uA, az); gl.uniform1f(uE, el); gl.uniform1f(uM, ds);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+    let drag = null;
+    vol.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY}; vol.setPointerCapture(e.pointerId); });
+    vol.addEventListener('pointermove', e => { if (!drag) return;
+      az -= (e.clientX - drag.x) * 0.01; el = Math.max(-1.2, Math.min(1.2, el - (e.clientY - drag.y) * 0.01));
+      drag = {x:e.clientX, y:e.clientY}; dirty = true; });
+    const end = () => drag = null;
+    vol.addEventListener('pointerup', end); vol.addEventListener('pointercancel', end);
+
+    let visible = true;
+    new IntersectionObserver(es => visible = es[0].isIntersecting).observe(vol);
+    let last = performance.now(), slow = 0;
+    const loop = now => {
+      const dt = now - last; last = now;
+      if (visible) {
+        if (!still && !drag) { az += dt * 0.00012; dirty = true; }
+        if (dirty) {
+          draw(); dirty = false;
+          if (dt > 45 && ++slow > 20 && scale > 0.45) { scale -= 0.1; slow = 0; resize(); }
+        }
+      }
+      requestAnimationFrame(loop);
+    };
+    resize(); uploadLUT(); requestAnimationFrame(loop);
+  }
+}
+
+/* ---------- editor for overføringsfunksjonen ---------- */
+const tf = document.getElementById('tf'), cx = tf.getContext('2d');
+let sel = -1, grab = -1;
+const PAD = 14;
+const toPx = p => [PAD + p.x * (tf.width - 2 * PAD), tf.height - PAD - 10 - p.a * (tf.height - 2 * PAD - 22)];
+function drawTF() {
+  const W = tf.width, H = tf.height, P = pts[ds], lut = buildLUT(P);
+  cx.clearRect(0, 0, W, H);
+  cx.fillStyle = '#0C1720'; cx.fillRect(0, 0, W, H);
+  for (let i = 0; i < W - 2 * PAD; i++) {
+    const k = Math.round(i / (W - 2 * PAD) * 255) * 4;
+    cx.fillStyle = `rgb(${lut[k]},${lut[k+1]},${lut[k+2]})`; cx.fillRect(PAD + i, H - 16, 1.5, 8);
+  }
+  const base = H - PAD - 10;
+  cx.beginPath(); cx.moveTo(toPx(P[0])[0], base);
+  P.forEach(p => { const [x, y] = toPx(p); cx.lineTo(x, y); });
+  cx.lineTo(toPx(P[P.length - 1])[0], base); cx.closePath();
+  const gr = cx.createLinearGradient(PAD, 0, W - PAD, 0);
+  P.forEach(p => gr.addColorStop(p.x, `rgba(${p.c[0]},${p.c[1]},${p.c[2]},.38)`));
+  cx.fillStyle = gr; cx.fill();
+  cx.beginPath(); P.forEach((p, i) => { const [x, y] = toPx(p); i ? cx.lineTo(x, y) : cx.moveTo(x, y); });
+  cx.strokeStyle = '#E6EDF1'; cx.lineWidth = 2.5; cx.stroke();
+  P.forEach((p, i) => { const [x, y] = toPx(p);
+    cx.beginPath(); cx.arc(x, y, i === sel ? 11 : 8, 0, Math.PI * 2);
+    cx.fillStyle = `rgb(${p.c.join(',')})`; cx.fill();
+    cx.lineWidth = i === sel ? 4 : 2.5; cx.strokeStyle = i === sel ? '#fff' : '#0C1720'; cx.stroke(); });
+}
+const update = () => { drawTF(); uploadLUT(); redraw(); };
+const pos = e => { const r = tf.getBoundingClientRect(); return [(e.clientX - r.left) * tf.width / r.width, (e.clientY - r.top) * tf.height / r.height]; };
+tf.addEventListener('pointerdown', e => {
+  const [mx, my] = pos(e); let best = -1, bd = 1e9;
+  pts[ds].forEach((p, i) => { const [x, y] = toPx(p), d = Math.hypot(x - mx, y - my); if (d < bd) { bd = d; best = i; } });
+  if (bd < 48) { grab = sel = best; tf.setPointerCapture(e.pointerId); drawTF(); }
+});
+tf.addEventListener('pointermove', e => {
+  if (grab < 0) return; const [mx, my] = pos(e), P = pts[ds], p = P[grab];
+  if (grab > 0 && grab < P.length - 1) p.x = Math.min(P[grab + 1].x - 0.01, Math.max(P[grab - 1].x + 0.01, (mx - PAD) / (tf.width - 2 * PAD)));
+  p.a = Math.min(1, Math.max(0, (tf.height - PAD - 10 - my) / (tf.height - 2 * PAD - 22)));
+  update();
+});
+const release = () => grab = -1;
+tf.addEventListener('pointerup', release); tf.addEventListener('pointercancel', release);
+tf.addEventListener('focus', () => { if (sel < 0) { sel = 0; drawTF(); } });
+tf.addEventListener('blur', () => { sel = -1; drawTF(); });
+tf.addEventListener('keydown', e => {
+  const P = pts[ds]; if (sel < 0) sel = 0;
+  if (e.key === 'ArrowLeft') sel = Math.max(0, sel - 1);
+  else if (e.key === 'ArrowRight') sel = Math.min(P.length - 1, sel + 1);
+  else if (e.key === 'ArrowUp') P[sel].a = Math.min(1, P[sel].a + 0.05);
+  else if (e.key === 'ArrowDown') P[sel].a = Math.max(0, P[sel].a - 0.05);
+  else return;
+  e.preventDefault(); update();
+});
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  ds = +b.dataset.ds; sel = -1;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  update();
+}));
+document.getElementById('reset').addEventListener('click', () => { pts[ds] = clone(PRESETS[ds]); update(); });
+drawTF();
+
+/* ---------- sesong, snø og parallakse ---------- */
+(() => {
+  const d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+  const xmas = (m === 11 && day >= 20) || m === 12 || (m === 1 && day <= 10);
+  if (xmas) document.documentElement.classList.add('xmas');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const sc = document.getElementById('snow');
+  if (xmas && sc && !still) {
+    const c = sc.getContext('2d'); let W = 0, H = 0, flakes = [];
+    const size = () => { const r = sc.getBoundingClientRect(); W = sc.width = r.width; H = sc.height = r.height;
+      flakes = Array.from({length: Math.round(W * H / 14000)}, () => ({x: Math.random() * W, y: Math.random() * H,
+        r: .6 + Math.random() * 2, v: .25 + Math.random() * .6, p: Math.random() * 6.28})); };
+    size(); addEventListener('resize', size);
+    let on = true; new IntersectionObserver(e => on = e[0].isIntersecting).observe(sc);
+    const tick = () => {
+      if (on) { c.clearRect(0, 0, W, H); c.fillStyle = 'rgba(239,227,200,.75)';
+        for (const f of flakes) { f.y += f.v; f.p += .01; f.x += Math.sin(f.p) * .3;
+          if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+          c.beginPath(); c.arc(f.x, f.y, f.r, 0, 6.283); c.fill(); } }
+      requestAnimationFrame(tick); };
+    tick();
+  }
+
+  const decos = [...document.querySelectorAll('.deco')];
+  if (!still && decos.length) {
+    let pending = false;
+    const move = () => { pending = false;
+      for (const el of decos) { const sec = el.parentElement.getBoundingClientRect();
+        const y = (sec.top + sec.height / 2 - innerHeight / 2) * +el.dataset.speed;
+        el.style.transform = `translate3d(0,${y.toFixed(1)}px,0) rotate(${(y * .05).toFixed(2)}deg)`; } };
+    addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(move); } }, {passive: true});
+    move();
+  }
+})();
+</script>
+</body>
+</html>
