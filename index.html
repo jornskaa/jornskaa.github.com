@@ -246,6 +246,11 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
   .has-deco{position:relative;overflow:hidden}
   .has-deco > .wrap{position:relative;z-index:1}
   .deco{position:absolute;pointer-events:none;z-index:0;will-change:transform}
+  .season-ornament{right:6%;top:5rem;width:180px}
+  .season-ornament [data-art]{display:none}
+  html[data-season="newyear"] .season-ornament [data-art="newyear"],html[data-season="winter"] .season-ornament [data-art="winter"],html[data-season="spring"] .season-ornament [data-art="spring"],html[data-season="summer"] .season-ornament [data-art="summer"],html[data-season="autumn"] .season-ornament [data-art="autumn"]{display:inline}
+  html[data-season="christmas"] .season-ornament{display:none}
+  @media(max-width:1100px){.season-ornament,.deco.xmas-only{display:none}}
   .twinkle{animation:tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
   @keyframes tw{50%{opacity:.45;transform:scale(.85)}}
   .me{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,4rem);align-items:center}
@@ -400,9 +405,71 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
 <main class="light">
   <section class="has-deco">
     <svg class="deco xmas-only" data-speed="-0.10" style="right:6%;top:5rem;width:180px" viewBox="0 0 120 130" aria-hidden="true"><g stroke="#0F1D27" stroke-width=".5" stroke-linejoin="round"><g transform="translate(60.0 20)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(50.0 34)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(70.0 34)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(40.0 48)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(60.0 48)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(80.0 48)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(30.0 62)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(50.0 62)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(70.0 62)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(90.0 62)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(20.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(40.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(60.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(80.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(100.0 76)"><path d="M0 0l10 5-10 5-10-5z" fill="#6FBF8A"/><path d="M-10 5l10 5v12l-10-5z" fill="#3E8A5A"/><path d="M10 5l-10 5v12l10-5z" fill="#2F6E47"/></g><g transform="translate(60 92)"><path d="M0 0l10 5-10 5-10-5z" fill="#C9A27A"/><path d="M-10 5l10 5v12l-10-5z" fill="#8A6A4A"/><path d="M10 5l-10 5v12l10-5z" fill="#6E5238"/></g></g><circle cx="50" cy="52" r="3" fill="#C2402F"/><circle cx="72" cy="66" r="3" fill="#E9B949"/><circle cx="44" cy="80" r="3" fill="#2D5DB0"/><circle cx="78" cy="94" r="3" fill="#C2402F"/><circle cx="60" cy="40" r="3" fill="#E9B949"/><path d="M60 4l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#E9B949" class="twinkle"/></svg>
+    <svg class="deco season-ornament" data-speed="-0.10" viewBox="0 0 120 130" aria-hidden="true" focusable="false">
+      <defs>
+        <g id="season-voxel" stroke="#13212C" stroke-width=".55" stroke-linejoin="round">
+          <path d="M0-7 14 0 0 7-14 0Z" fill="var(--top,#E9B949)"/><path d="M-14 0 0 7 0 22-14 15Z" fill="var(--left,#B7791F)"/><path d="M0 7 14 0 14 15 0 22Z" fill="var(--right,#8A5A33)"/>
+        </g>
+        <g id="season-star"><path d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="currentColor"/></g>
+      </defs>
+      <!-- Nyttår: en klokke nær midnatt, og diskrete stjerner. -->
+      <g data-art="newyear">
+        <path d="M21 89 Q60 112 99 89" fill="none" stroke="#9CAFE8" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 4"/>
+        <circle cx="60" cy="61" r="33" fill="#E4E9F2" stroke="#7C8EAA" stroke-width="1.6"/>
+        <circle cx="60" cy="61" r="27" fill="none" stroke="#B9C5D9" stroke-width="1"/>
+        <g stroke="#647797" stroke-width="1.7" stroke-linecap="round"><path d="M60 31v5M90 61h-5M60 91v-5M30 61h5"/><path d="M60 61V40L55 36" stroke="#1B354A" stroke-width="2.6"/><path d="M60 61 57 44" stroke="#B7791F" stroke-width="2.3"/></g>
+        <circle cx="60" cy="61" r="3" fill="#D8A840"/>
+        <g class="twinkle" style="color:#C08B28"><use href="#season-star" transform="translate(60 12) scale(1.5)"/><use href="#season-star" transform="translate(16 43) scale(.7)"/><use href="#season-star" transform="translate(105 31) scale(.9)"/></g>
+        <g style="color:#6E87B7"><use href="#season-star" transform="translate(19 101) scale(.65)"/><use href="#season-star" transform="translate(100 91) scale(.6)"/></g>
+        <circle cx="38" cy="18" r="2.3" fill="#B7791F"/><circle cx="83" cy="111" r="2.4" fill="#B7791F"/><circle cx="111" cy="64" r="1.8" fill="#6E87B7"/>
+      </g>
+      <!-- Vinter: iskrystall med volumblokker. -->
+      <g data-art="winter">
+        <path d="M60 12 101 36 101 84 60 108 19 84 19 36Z" fill="#D9EAF5" fill-opacity=".6" stroke="#9AB9D1" stroke-width="1.2"/>
+        <g transform="translate(60 58)" stroke="#5A91B8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <g id="ice-arm"><path d="M0 0V-38M0-23-10-31M0-23 10-31M0-12-7-19M0-12 7-19"/></g>
+          <use href="#ice-arm" transform="rotate(60)"/><use href="#ice-arm" transform="rotate(120)"/><use href="#ice-arm" transform="rotate(180)"/><use href="#ice-arm" transform="rotate(240)"/><use href="#ice-arm" transform="rotate(300)"/>
+        </g>
+        <path d="M60 47 69 52 69 64 60 69 51 64 51 52Z" fill="#F8FBFF" stroke="#5A91B8" stroke-width="1.4"/>
+        <use href="#season-voxel" transform="translate(22 102) scale(.7)" style="--top:#D9ECF7;--left:#A3C9DC;--right:#6CA0BF"/>
+        <use href="#season-voxel" transform="translate(98 100) scale(.52)" style="--top:#D9ECF7;--left:#A3C9DC;--right:#6CA0BF"/>
+        <circle cx="17" cy="17" r="2" fill="#8BB2CD"/><circle cx="105" cy="20" r="2.4" fill="#8BB2CD"/>
+      </g>
+      <!-- Vår: spire i en isometrisk jordblokk. -->
+      <g data-art="spring">
+        <use href="#season-voxel" transform="translate(60 85) scale(1.9)" style="--top:#C7D8A9;--left:#A18A66;--right:#79684C"/>
+        <path d="M60 88Q57 63 61 31" stroke="#3E8A5A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <path d="M61 57Q31 27 26 49Q36 68 61 64Z" fill="#78B68A" stroke="#3E8A5A" stroke-width="1.1"/>
+        <path d="M60 49Q88 22 100 36Q90 60 60 58Z" fill="#A4C98B" stroke="#3E8A5A" stroke-width="1.1"/>
+        <path d="M60 28C45 33 43 16 57 16C59 2 76 9 72 22C84 34 68 42 60 28Z" fill="#E9B8A0" stroke="#B46E5D" stroke-width="1.1"/>
+        <circle cx="61" cy="24" r="5" fill="#D9A84D"/>
+        <g fill="#8ABF84"><circle cx="21" cy="29" r="2.5"/><circle cx="104" cy="68" r="2"/><circle cx="90" cy="12" r="2.2"/></g>
+      </g>
+      <!-- Sommer: sol over et lite geometrisk landskap. -->
+      <g data-art="summer">
+        <g transform="translate(60 40)" stroke="#D8A33F" stroke-linecap="round" stroke-width="2.3"><circle r="23" fill="#F6D779" stroke="#D8A33F" stroke-width="1.2"/><path d="M0-35v7M0 35v-7M-35 0h7M35 0h-7M-25-25l5 5M25-25l-5 5M-25 25l5-5M25 25l-5-5"/></g>
+        <path d="M8 91 40 57 68 91 88 70 112 96 60 116Z" fill="#B6D3C2" stroke="#79A58E" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M8 91 60 116 112 96 112 105 60 128 8 103Z" fill="#83B7C8" stroke="#6197AC" stroke-width="1.2"/>
+        <path d="M24 101 38 108M49 113 60 118 77 110M89 105l13-6" stroke="#E8F0F2" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <use href="#season-voxel" transform="translate(89 84) scale(.53)" style="--top:#F8E1A3;--left:#D0B56A;--right:#B28F48"/>
+      </g>
+      <!-- Høst: tre av varme volumblokker og fallende blader. -->
+      <g data-art="autumn">
+        <path d="M55 72h10v39H55Z" fill="#926D51" stroke="#6F4E3A" stroke-width="1.1"/><path d="M47 111 60 104 73 111 60 118Z" fill="#B39A7A"/>
+        <use href="#season-voxel" transform="translate(60 18)" style="--top:#F3C16D;--left:#CC853B;--right:#A65C34"/>
+        <use href="#season-voxel" transform="translate(38 36)" style="--top:#E9AD68;--left:#C67643;--right:#A35436"/>
+        <use href="#season-voxel" transform="translate(82 36)" style="--top:#E7A17B;--left:#BF694C;--right:#9C4D3B"/>
+        <use href="#season-voxel" transform="translate(60 43)" style="--top:#F0C16B;--left:#CA843C;--right:#A95D31"/>
+        <use href="#season-voxel" transform="translate(26 61) scale(.8)" style="--top:#F0BF89;--left:#C78051;--right:#AD6142"/>
+        <use href="#season-voxel" transform="translate(48 65)" style="--top:#E8AB5E;--left:#C27D38;--right:#A45B32"/>
+        <use href="#season-voxel" transform="translate(73 65)" style="--top:#E5A46D;--left:#BE7447;--right:#9A5540"/>
+        <use href="#season-voxel" transform="translate(96 60) scale(.72)" style="--top:#F1C17F;--left:#D08F4F;--right:#A96B42"/>
+        <g fill="#C78151"><path d="M14 84q12-8 7 11l-8-2z"/><path d="M102 92q14 0 2 11l-6-5z"/><path d="M33 114q11-6 8 7l-9-2z"/></g>
+      </g>
+    </svg>
     <div class="wrap">
-      <p class="statement" lang="no">Jeg liker å gjøre ideer til løsninger som fungerer i praksis. <span class="q">Fellesnevneren i karrieren min er krevende systemer, store datamengder og programvarekvalitet.</span></p>
-      <p class="statement" lang="en">I enjoy turning ideas into practical solutions. <span class="q">The common thread in my career is demanding systems, large datasets and software quality.</span></p>
+      <p class="statement" lang="no">Jeg liker å gjøre ideer til løsninger som fungerer i praksis. <span class="q">Fellesnevneren i karrieren min er visualisering, krevende systemer og programvarekvalitet.</span></p>
+      <p class="statement" lang="en">I enjoy turning ideas into practical solutions. <span class="q">The common thread in my career is visualization, complex systems and software quality.</span></p>
       <div class="story" lang="no">
         <p>Jeg begynte å programmere da jeg var rundt 15 år, først med nettsider. Masteroppgaven på Rikshospitalet i 2005 handlet om utvidet virkelighet for MR-styrt kirurgi. Visualisering har siden vært en rød tråd.</p>
         <p>Jeg er nysgjerrig på KI og hvordan programvareutvikling er i endring, og vil gjerne bidra videre og utforske nye arbeidsmåter. Det viktigste for meg er interessante oppgaver, gode kolleger og et arbeidsmiljø der jeg kan lære, bidra og trives både faglig og som menneske.</p>
