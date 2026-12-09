@@ -73,7 +73,10 @@ function seasonForDate(date) {
   if (m <= 8) return 'summer';
   return 'autumn';
 }
-document.documentElement.dataset.season = seasonForDate(new Date());
+const seasonNames = ['christmas','newyear','winter','spring','summer','autumn'];
+const requestedTheme = new URLSearchParams(location.search).get('theme');
+document.documentElement.dataset.season = seasonNames.includes(requestedTheme) ? requestedTheme : seasonForDate(new Date());
+if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requestedTheme === 'auto') document.documentElement.dataset.themePreview = 'true';
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -234,6 +237,10 @@ document.documentElement.dataset.season = seasonForDate(new Date());
   /* ---------- sesongpynt og dekor ---------- */
   html:not([data-season="christmas"]) .xmas-only,html[data-season="christmas"] .non-xmas-only,html:not([data-season="newyear"]) .newyear-only{display:none !important}
   #season-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  html:not([data-theme-preview="true"]) .theme-preview{display:none !important}
+  .theme-preview{position:fixed;z-index:10;right:1rem;bottom:1rem;display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;max-width:calc(100% - 2rem);background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:.65rem .8rem;box-shadow:0 4px 18px #13212c26;font-size:.9rem}
+  .theme-preview select,.theme-preview button{font:inherit;color:var(--ink);background:var(--film);border:1px solid var(--rule);border-radius:6px;padding:.35rem .55rem;cursor:pointer}
+  .theme-preview :focus-visible{outline-color:var(--seis-blue)}
   .pwrap{position:relative;flex:none;display:inline-block}
   .has-deco{position:relative;overflow:hidden}
   .has-deco > .wrap{position:relative;z-index:1}
@@ -647,6 +654,20 @@ document.documentElement.dataset.season = seasonForDate(new Date());
   </div>
 </section>
 
+<div class="theme-preview" role="group" aria-label="Tema – forhåndsvisning / Theme preview">
+  <label for="theme-select">Tema / Theme</label>
+  <select id="theme-select">
+    <option value="auto">Automatisk / Auto</option>
+    <option value="christmas">Jul / Christmas</option>
+    <option value="newyear">Nyttår / New Year</option>
+    <option value="winter">Vinter / Winter</option>
+    <option value="spring">Vår / Spring</option>
+    <option value="summer">Sommer / Summer</option>
+    <option value="autumn">Høst / Autumn</option>
+  </select>
+  <button id="theme-exit" type="button" aria-label="Avslutt forhåndsvisning / Exit preview">×</button>
+</div>
+
 <script>
 // For those who open DevTools rather than just looking at the pixels.
 console.info('%cHello, fellow curious human. Thanks for exploring.', 'color:#6E9FE6;font-weight:600');
@@ -658,6 +679,18 @@ const setLang = l => {
 };
 document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
 try { const s = localStorage.getItem('lang'); if (s) setLang(s); else if (!/^(nb|nn|no)/i.test(navigator.language)) setLang('en'); } catch {}
+
+/* ---------- forhåndsvisning av tema (kun via ?theme=preview) ---------- */
+if (document.documentElement.dataset.themePreview === 'true') {
+  const chooser = document.getElementById('theme-select');
+  chooser.value = seasonNames.includes(requestedTheme) ? requestedTheme : 'auto';
+  chooser.addEventListener('change', () => {
+    const url = new URL(location.href); url.searchParams.set('theme', chooser.value); location.assign(url);
+  });
+  document.getElementById('theme-exit').addEventListener('click', () => {
+    const url = new URL(location.href); url.searchParams.delete('theme'); location.assign(url);
+  });
+}
 
 /* ---------- sesong, diskrete partikler og parallakse ---------- */
 (() => {
