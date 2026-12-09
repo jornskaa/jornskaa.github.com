@@ -157,6 +157,21 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
   .hero-contact{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;margin-top:1.25rem;font-size:.98rem;color:var(--bone)}
   .hero-contact a{font-weight:500;overflow-wrap:anywhere}
   .hero-contact a:hover{color:#fff}
+  /* En liten julehilsen fra Bamse, Tassen og Småen. */
+  .sleigh{position:absolute;left:0;top:0;width:clamp(120px,16vw,220px);z-index:1;pointer-events:none;
+    transform:translateX(-100%);opacity:0;animation:sleighfly 40s linear infinite;animation-delay:2.5s}
+  .sleigh .bob{animation:sleighbob 1.6s ease-in-out infinite}
+  .sleigh svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+  .sleigh .trail{animation:sleightrail .8s ease-in-out infinite alternate}
+  @keyframes sleighfly{
+    0%{transform:translate(28vw,70px) rotate(-4deg);opacity:0}
+    3%{opacity:1}
+    19%{transform:translate(72vw,-15px) rotate(-8deg)}
+    27%{transform:translate(110vw,-70px) rotate(-10deg);opacity:0}
+    100%{transform:translate(110vw,-70px) rotate(-10deg);opacity:0}}
+  @keyframes sleighbob{50%{transform:translateY(-8px)}}
+  @keyframes sleightrail{to{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.sleigh{display:none}}
 
   /* ---------- LYSE SEKSJONER ---------- */
   .light section{padding:clamp(2.75rem,6vw,5rem) 0}
@@ -337,6 +352,24 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
 
 <header class="hero">
   <canvas id="season-particles" aria-hidden="true"></canvas>
+  <div class="sleigh xmas-only" aria-hidden="true"><div class="bob">
+    <svg viewBox="0 0 260 120" focusable="false">
+      <g class="trail" fill="#EFE3C8">
+        <path d="M18 70l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/>
+        <circle cx="40" cy="58" r="2.2"/><circle cx="8" cy="52" r="1.6"/><circle cx="30" cy="86" r="1.8"/>
+        <path d="M54 80l1.5 3.5 3.5.5-2.6 2.2.8 3.6-3.2-1.9-3.2 1.9.8-3.6-2.6-2.2 3.5-.5z"/>
+        <circle cx="66" cy="66" r="1.4"/>
+      </g>
+      <use href="#rat" transform="translate(120 47) scale(.3)" style="--fur:#F4F1EA;--shade:#E6E1D7;--belly:#FFFFFF;--eye:#C0262D"/>
+      <use href="#rat" transform="translate(152 45) scale(.38)" style="--fur:#B58A63;--shade:#A27852;--belly:#D3B391"/>
+      <g transform="translate(188 42) scale(.46)"><use href="#rat" style="--fur:#5E4030;--shade:#4E3426;--belly:#7A5945;--ear:#C98A82"/><use href="#rathat"/></g>
+      <path d="M96 56h120c8 0 14 6 12 14l-4 12c-2 6-8 10-14 10H112c-10 0-18-8-18-18z" fill="#C2402F"/>
+      <path d="M96 56h120c8 0 14 6 12 14" fill="none" stroke="#9E3226" stroke-width="3"/>
+      <path d="M110 66h96" stroke="#E9B949" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+      <path d="M100 100h126c10 0 16-6 18-14" fill="none" stroke="#E9B949" stroke-width="4" stroke-linecap="round"/>
+      <path d="M124 92v8M206 92v8" stroke="#E9B949" stroke-width="3"/>
+    </svg>
+  </div></div>
   <div class="wrap">
     <div class="topbar">
       <a class="mark" href="#">Jørn Skaarud Karlsen</a>
