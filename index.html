@@ -9,7 +9,7 @@
 <link rel="alternate icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#13212C">
-<meta name="description" content="Jørn Skaarud Karlsen: programvareutvikler med 20 års erfaring fra medisinsk teknologi, olje og gass, visualisering og programvarekvalitet. Oslo.">
+<meta name="description" content="Jørn Skaarud Karlsen – sivilingeniør med 20 års erfaring i programvareutvikling, visualisering og kvalitet. Teknisk ledelse, samarbeid og KI. Oslo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,900;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
@@ -50,11 +50,11 @@
   .langs button{font:500 .9rem var(--f);background:none;border:0;color:var(--muted-dark);cursor:pointer;padding:.25rem .4rem}
   .langs button[aria-pressed="true"]{color:#fff;text-decoration:underline;text-underline-offset:.35em}
 
-  .stage{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:clamp(2rem,6vw,5rem);min-height:min(65vh,36rem);padding:3rem 0 4rem}
+  .stage{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:clamp(1.5rem,5vw,4rem);min-height:min(56vh,32rem);padding:2rem 0 3rem}
   .stage > div{position:relative;z-index:2}
-  .intro{display:grid;justify-items:start;gap:1.6rem}
+  .intro{display:grid;justify-items:start;gap:1.15rem}
   .intro .lead{margin:0}
-  .portrait{width:clamp(120px,16vw,220px);height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;border:3px solid var(--bone);display:block}
+  .portrait{width:clamp(112px,12vw,174px);height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;border:3px solid var(--bone);display:block}
   .hello{font-family:'Caveat',cursive;font-size:clamp(1.6rem,2.4vw,2.2rem);color:var(--bone);margin:0 0 .2rem;transform:rotate(-2deg);transform-origin:left}
   .story{max-width:44rem;margin-top:2.4rem;display:grid;gap:1rem;font-size:1.15rem;color:var(--ink)}
   .story em{font-style:italic}
@@ -75,7 +75,7 @@
   .hero-contact a:hover{color:#fff}
 
   /* ---------- LYSE SEKSJONER ---------- */
-  .light section{padding:clamp(4rem,9vw,7.5rem) 0}
+  .light section{padding:clamp(2.75rem,6vw,5rem) 0}
   .statement{font-size:clamp(1.6rem,3.2vw,2.6rem);line-height:1.18;letter-spacing:-.02em;font-weight:500;max-width:52rem}
   .statement .q{color:var(--muted)}
   .me{border-top:1px solid var(--rule);padding-top:clamp(3rem,7vw,5rem)}
@@ -153,24 +153,8 @@
 
   /* ---------- julepynt og dekor ---------- */
   html:not(.xmas) .xmas-only{display:none !important}
-  .sleigh{position:absolute;left:0;top:18%;width:clamp(150px,16vw,240px);z-index:3;pointer-events:none;
-    transform:translateX(-30vw);animation:sleighfly 26s linear infinite;animation-delay:2.5s}
-  .sleigh .bob{animation:sleighbob 1.6s ease-in-out infinite}
-  .sleigh svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
-  .sleigh .trail{animation:trail .8s ease-in-out infinite alternate}
-  @keyframes sleighfly{
-    0%{transform:translate(28vw,90px) rotate(-4deg);opacity:0}
-    4%{opacity:1}
-    30%{transform:translate(72vw,-10px) rotate(-8deg)}
-    42%{transform:translate(110vw,-70px) rotate(-10deg)}
-    100%{transform:translate(110vw,-70px) rotate(-10deg)}}
-  @keyframes sleighbob{50%{transform:translateY(-8px)}}
-  @keyframes trail{to{opacity:.35}}
-  @media (prefers-reduced-motion:reduce){.sleigh{display:none}}
-
   #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
   .pwrap{position:relative;flex:none;display:inline-block}
-  .hat{position:absolute;width:88%;left:20%;top:-26%;transform:rotate(9deg);transform-origin:32% 75%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
   .has-deco{position:relative;overflow:hidden}
   .has-deco > .wrap{position:relative;z-index:1}
   .deco{position:absolute;pointer-events:none;z-index:0;will-change:transform}
@@ -202,9 +186,14 @@
   }
   @media (max-width:900px){ .me{grid-template-columns:1fr} .deco{display:none} }
   @media (max-width:900px){
-    .stage{grid-template-columns:1fr;min-height:0;padding:2rem 0 3rem;gap:2.5rem}
-    .intro{grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:center;gap:1.25rem}
-    .portrait{width:clamp(90px,20vw,160px)}
+    .stage{grid-template-columns:minmax(0,1fr) auto;min-height:0;padding:1.5rem 0 2.5rem;gap:1.4rem 1rem}
+    .stage>div:first-child{grid-column:1;grid-row:1}
+    .intro{display:contents}
+    .intro>.pwrap{grid-column:2;grid-row:1;z-index:2}
+    .intro>div{grid-column:1/-1;grid-row:2;position:relative;z-index:2}
+    .portrait{width:clamp(80px,23vw,144px)}
+    .hero h1{font-size:clamp(2.4rem,10vw,4.5rem)}
+    .hero .lead,.hero .direction{max-width:40rem}
     .nav a{display:none}
     .langs{border-left:0;margin-left:0;padding-left:0}
     .domains,.craft,.project{grid-template-columns:1fr}
@@ -244,33 +233,12 @@
 
 <header class="hero">
   <canvas id="snow" class="xmas-only" aria-hidden="true"></canvas>
-  <div class="sleigh xmas-only" aria-hidden="true"><div class="bob">
-    <svg viewBox="0 0 260 120">
-      <g class="trail" fill="#EFE3C8">
-        <path d="M18 70l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/>
-        <circle cx="40" cy="58" r="2.2"/><circle cx="8" cy="52" r="1.6"/><circle cx="30" cy="86" r="1.8"/>
-        <path d="M54 80l1.5 3.5 3.5.5-2.6 2.2.8 3.6-3.2-1.9-3.2 1.9.8-3.6-2.6-2.2 3.5-.5z"/>
-        <circle cx="66" cy="66" r="1.4"/>
-      </g>
-      <!-- rotter i sleden -->
-      <use href="#rat" transform="translate(120 47) scale(.3)" style="--fur:#F4F1EA;--shade:#E6E1D7;--belly:#FFFFFF;--eye:#C0262D"/>
-      <use href="#rat" transform="translate(152 45) scale(.38)" style="--fur:#B58A63;--shade:#A27852;--belly:#D3B391"/>
-      <g transform="translate(188 42) scale(.46)"><use href="#rat" style="--fur:#5E4030;--shade:#4E3426;--belly:#7A5945;--ear:#C98A82"/><use href="#rathat"/></g>
-      <!-- sleden -->
-      <path d="M96 56h120c8 0 14 6 12 14l-4 12c-2 6-8 10-14 10H112c-10 0-18-8-18-18z" fill="#C2402F"/>
-      <path d="M96 56h120c8 0 14 6 12 14" fill="none" stroke="#9E3226" stroke-width="3"/>
-      <path d="M110 66h96" stroke="#E9B949" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
-      <path d="M100 100h126c10 0 16-6 18-14" fill="none" stroke="#E9B949" stroke-width="4" stroke-linecap="round"/>
-      <path d="M124 92v8M206 92v8" stroke="#E9B949" stroke-width="3"/>
-    </svg>
-  </div></div>
-
   <div class="wrap">
     <div class="topbar">
       <a class="mark" href="#">Jørn Skaarud Karlsen</a>
       <nav class="nav" aria-label="Hovedmeny">
-        <a href="#fagfelt"><span lang="no">Fagfelt</span><span lang="en">Domains</span></a>
         <a href="#erfaring"><span lang="no">Erfaring</span><span lang="en">Experience</span></a>
+        <a href="#fagfelt"><span lang="no">Fagfelt</span><span lang="en">Domains</span></a>
         <a href="#kontakt"><span lang="no">Kontakt</span><span lang="en">Contact</span></a>
         <a href="https://www.linkedin.com/in/j%C3%B8rn-skaarud-karlsen/" rel="me noopener" target="_blank">LinkedIn</a>
         <div class="langs" role="group" aria-label="Språk / Language">
@@ -283,16 +251,17 @@
     <div class="stage">
       <div>
         <p class="hello" lang="no">Hei, jeg heter</p><p class="hello" lang="en">Hi, I'm</p>
-        <h1><span>Jørn</span><span>Skaarud</span><span class="soft">Karlsen</span></h1>
+        <h1 aria-label="Jørn Skaarud Karlsen"><span>Jørn</span><span>Skaarud</span><span class="soft">Karlsen</span></h1>
       </div>
       <div class="intro">
-        <span class="pwrap"><img class="portrait" src="jorn.jpg" width="773" height="773" alt="Portrett av Jørn Skaarud Karlsen"><svg class="hat xmas-only" viewBox="0 0 80 60" aria-hidden="true"><path d="M8 44C14 22 34 6 58 10c6 1 10 8 8 14l-8 4C54 22 48 28 44 38z" fill="#C2402F"/><path d="M4 46c10-8 26-12 40-10 4 1 6 6 3 9-14-2-28 1-40 8-4-1-5-5-3-7z" fill="#F6F1E7"/><circle cx="62" cy="30" r="7" fill="#F6F1E7"/></svg></span>
+        <span class="pwrap"><img class="portrait" src="jorn.jpg" width="773" height="773" alt="Portrett av Jørn Skaarud Karlsen"></span>
           <div>
-        <p class="lead" lang="no">Programvareutvikler med 20 års erfaring fra medisinsk teknologi, olje og gass, visualisering og programvarekvalitet. Nå med KI som en naturlig del av verktøykassa.</p>
-        <p class="lead" lang="en">Software developer with 20 years of experience in medical technology, oil &amp; gas, visualization and software quality. Now with AI as a natural part of the toolbox.</p>
-        <p class="direction" lang="no">Nå ønsker jeg å kombinere teknologisk fagdybde med samarbeid, faglig retning og KI, og er åpen for nye retninger.</p>
-        <p class="direction" lang="en">For my next role, I want to combine technical depth with collaboration, technical direction and AI, while staying open to new directions.</p>
-        <div class="hero-contact" role="group" aria-label="Kontakt / Contact">
+        <p class="lead" lang="no">Sivilingeniør i datateknikk med 20 års erfaring innen programvareutvikling, medisinsk teknologi, olje og gass, visualisering og programvarekvalitet.</p>
+        <p class="lead" lang="en">MSc in Computer Science with 20 years of software engineering experience in medical technology, oil &amp; gas, visualization and software quality.</p>
+        <p class="direction" lang="no"><strong>Neste steg:</strong> en bredere rolle med utvikling, faglig ledelse, arkitektur eller produktarbeid – gjerne med KI.</p>
+        <p class="direction" lang="en"><strong>My next step:</strong> a broader role combining development, technical leadership, architecture or product work, with AI as a tool.</p>
+        <div class="hero-contact" role="group" aria-label="Erfaring og kontakt / Experience and contact">
+          <a href="#erfaring"><span lang="no">Se erfaring ↓</span><span lang="en">View experience ↓</span></a>
           <a href="mailto:jornskaa@gmail.com">jornskaa@gmail.com</a>
           <a href="https://www.linkedin.com/in/j%C3%B8rn-skaarud-karlsen/" rel="me noopener" target="_blank">LinkedIn ↗</a>
         </div>
@@ -320,10 +289,50 @@
     </div>
   </section>
 
+  <section id="erfaring" class="has-deco">
+    <svg class="deco" data-speed="-0.06" style="right:4%;top:4rem;width:200px;opacity:.5" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#93A6B3" stroke-width="1.2"><path d="M86 100 C86 87.4 109.8 85.3 114 98.6 C115.4 111.2 91.6 115.4 86 100z"/><path d="M74 100 C74 76.6 118.2 72.7 126 97.4 C128.6 120.8 84.4 128.6 74 100z"/><path d="M62 100 C62 65.8 126.6 60.1 138 96.2 C141.8 130.4 77.2 141.8 62 100z"/><path d="M50 100 C50 55.0 135.0 47.5 150 95.0 C155.0 140.0 70.0 155.0 50 100z"/><path d="M38 100 C38 44.199999999999996 143.4 34.89999999999999 162 93.8 C168.2 149.6 62.800000000000004 168.2 38 100z"/><path d="M26 100 C26 33.39999999999999 151.8 22.299999999999997 174 92.6 C181.4 159.2 55.6 181.4 26 100z"/><path d="M14 100 C14 22.599999999999994 160.2 9.700000000000003 186 91.4 C194.60000000000002 168.8 48.4 194.60000000000002 14 100z"/></g></svg>
+    <div class="wrap">
+      <h2 lang="no">Erfaring</h2><h2 lang="en">Experience</h2>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:#D9B98A"></i><span lang="no">Medisin</span><span lang="en">Medicine</span></span>
+        <span><i style="background:var(--seis-red)"></i><span lang="no">Olje og gass</span><span lang="en">Oil &amp; gas</span></span>
+        <span><i style="background:#8a9aa5"></i><span lang="no">Annet</span><span lang="en">Other</span></span>
+      </div>
+      <div class="log">
+        <ol>
+          <li class="med"><span class="yr">2021 –</span><div class="body"><h3>Setred Medical Technology</h3>
+            <p class="role">Senior Scientific Programmer, Rendering Lead</p>
+            <ul class="highlights" lang="no"><li>Oppgradering av renderingmotor for medisinsk 3D-visning fra Direct3D 11 til 12.</li><li>Robusthet, testdekning, dokumentasjon og sporbarhet; forberedelser til IEC 62304 klasse C.</li><li>KI-assistert utvikling med menneskelig godkjenning.</li><li>Markedsundersøkelser innen ultralyd og diagnostikk for fremtidig produktutvikling.</li></ul>
+            <ul class="highlights" lang="en"><li>Worked on upgrading the medical 3D rendering engine from Direct3D 11 to 12.</li><li>Robustness, test coverage, documentation and traceability; preparation for IEC 62304 Class C.</li><li>AI-assisted development with human approval.</li><li>Market research on ultrasound and diagnostics to inform product development.</li></ul></div></li>
+          <li class="geo"><span class="yr">2011 <span class="to">– 2020</span></span><div class="body"><h3>Kalkulo / Bluware</h3>
+            <p class="role">Senior Scientific Programmer</p>
+            <ul class="highlights" lang="no"><li>Brukergrensesnitt for geodata på en 3D-jordklode, inkludert plassering av transekter.</li><li>Kode- og frontendforbedringer for Equinor, noe volumvisualisering.</li><li>3D/4D-ultralyd for Setred: strømming, opptak og avspilling.</li><li>Unity VR-prosjekt for en museumsutstilling på Fornebu; valgt verneombud.</li></ul>
+            <ul class="highlights" lang="en"><li>User interface development for geospatial visualization on a 3D globe, including transect placement.</li><li>Code and frontend improvements for Equinor; some volumetric visualization.</li><li>3D/4D ultrasound at Setred: streaming, recording and playback.</li><li>Unity VR project for a museum exhibition at Fornebu; elected safety representative.</li></ul></div></li>
+          <li class="web"><span class="yr">2009 <span class="to">– 2011</span></span><div class="body"><h3>MilesAhead / Aspiro</h3>
+            <p class="role">Senior Developer</p>
+            <p class="d" lang="no">Utvikling av backend for flere spill, integrasjon mot Microsoft SQL Server, betalingsintegrasjoner og sanntidskommunikasjon.</p>
+            <p class="d" lang="en">Backend development for several games, integration with Microsoft SQL Server, payment integrations and real-time communication.</p></div></li>
+          <li class="med"><span class="yr">2005 <span class="to">– 2009</span></span><div class="body"><h3>Rikshospitalet og Medinnova / Setred</h3>
+            <p class="role" lang="no">Forskningsprogrammerer og programmerer</p><p class="role" lang="en">Research Programmer and Programmer</p>
+            <p class="d" lang="no">Utvidet virkelighet for MR-styrt kirurgi, programvare for autostereoskopiske 3D-skjermer (3D uten briller) og kliniske forsøk.</p>
+            <p class="d" lang="en">Augmented reality for MR-guided surgery, software for autostereoscopic (glasses-free) 3D displays and clinical trials.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=zkwq_cQNLU8" target="_blank" rel="noopener"><span lang="no">Se Setred Clariti 3D-skjerm på YouTube ↗</span><span lang="en">Watch the Setred Clariti 3D display on YouTube ↗</span></a></div></li>
+          <li class="med"><span class="yr">2005</span><div class="body"><h3>NTNU</h3>
+            <p class="role" lang="no">Sivilingeniør i datateknikk, visualisering</p><p class="role" lang="en">MSc Computer Science, visualization</p>
+            <p class="d" lang="no">Masteroppgave om utvidet virkelighet for MR-styrt kirurgi.</p>
+            <p class="d" lang="en">Thesis on augmented reality for MR-guided surgery.</p></div></li>
+          <li class="web"><span class="yr">2004</span><div class="body"><h3>Systems in Motion</h3>
+            <p class="role" lang="no">Programmerer – sommerjobb</p><p class="role" lang="en">Programmer – summer job</p>
+            <p class="d" lang="no">Feilretting i Coin3D, et 3D-bibliotek basert på Open Inventor, hovedsakelig med C/C++ på Linux.</p>
+            <p class="d" lang="en">Bug fixes in Coin3D, a 3D graphics library based on Open Inventor, mainly using C/C++ on Linux.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
   <section id="fagfelt" class="has-deco" style="padding-top:0">
     <div class="wrap">
-      <h2 lang="no">Hva jeg har jobbet med</h2>
-      <h2 lang="en">What I have worked on</h2>
+      <h2 lang="no">Fagfelt og teknologi</h2>
+      <h2 lang="en">Domains and technologies</h2>
 
       <div class="domains">
         <article class="domain">
@@ -435,46 +444,6 @@
     </div>
   </section>
 
-  <section id="erfaring" class="has-deco">
-    <svg class="deco" data-speed="-0.06" style="right:4%;top:4rem;width:200px;opacity:.5" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#93A6B3" stroke-width="1.2"><path d="M86 100 C86 87.4 109.8 85.3 114 98.6 C115.4 111.2 91.6 115.4 86 100z"/><path d="M74 100 C74 76.6 118.2 72.7 126 97.4 C128.6 120.8 84.4 128.6 74 100z"/><path d="M62 100 C62 65.8 126.6 60.1 138 96.2 C141.8 130.4 77.2 141.8 62 100z"/><path d="M50 100 C50 55.0 135.0 47.5 150 95.0 C155.0 140.0 70.0 155.0 50 100z"/><path d="M38 100 C38 44.199999999999996 143.4 34.89999999999999 162 93.8 C168.2 149.6 62.800000000000004 168.2 38 100z"/><path d="M26 100 C26 33.39999999999999 151.8 22.299999999999997 174 92.6 C181.4 159.2 55.6 181.4 26 100z"/><path d="M14 100 C14 22.599999999999994 160.2 9.700000000000003 186 91.4 C194.60000000000002 168.8 48.4 194.60000000000002 14 100z"/></g></svg>
-    <div class="wrap">
-      <h2 lang="no">Erfaring</h2><h2 lang="en">Experience</h2>
-      <div class="legend" aria-hidden="true">
-        <span><i style="background:#D9B98A"></i><span lang="no">Medisin</span><span lang="en">Medicine</span></span>
-        <span><i style="background:var(--seis-red)"></i><span lang="no">Olje og gass</span><span lang="en">Oil &amp; gas</span></span>
-        <span><i style="background:#8a9aa5"></i><span lang="no">Annet</span><span lang="en">Other</span></span>
-      </div>
-      <div class="log">
-        <ol>
-          <li class="med"><span class="yr">2021 –</span><div class="body"><h3>Setred Medical Technology</h3>
-            <p class="role">Senior Scientific Programmer, Rendering Lead</p>
-            <ul class="highlights" lang="no"><li>Oppgradering av renderingmotor for medisinsk 3D-visning fra Direct3D 11 til 12.</li><li>Robusthet, testdekning, dokumentasjon og sporbarhet; forberedelser til IEC 62304 klasse C.</li><li>KI-assistert utvikling med menneskelig godkjenning.</li><li>Markedsundersøkelser innen ultralyd og diagnostikk for fremtidig produktutvikling.</li></ul>
-            <ul class="highlights" lang="en"><li>Worked on upgrading the medical 3D rendering engine from Direct3D 11 to 12.</li><li>Robustness, test coverage, documentation and traceability; preparation for IEC 62304 Class C.</li><li>AI-assisted development with human approval.</li><li>Market research on ultrasound and diagnostics to inform product development.</li></ul></div></li>
-          <li class="geo"><span class="yr">2011 <span class="to">– 2020</span></span><div class="body"><h3>Kalkulo / Bluware</h3>
-            <p class="role">Senior Scientific Programmer</p>
-            <ul class="highlights" lang="no"><li>Brukergrensesnitt for geodata på en 3D-jordklode, inkludert plassering av transekter.</li><li>Kode- og frontendforbedringer for Equinor, noe volumvisualisering.</li><li>3D/4D-ultralyd for Setred: strømming, opptak og avspilling.</li><li>Unity VR-prosjekt for en museumsutstilling på Fornebu; valgt verneombud.</li></ul>
-            <ul class="highlights" lang="en"><li>User interface development for geospatial visualization on a 3D globe, including transect placement.</li><li>Code and frontend improvements for Equinor; some volumetric visualization.</li><li>3D/4D ultrasound at Setred: streaming, recording and playback.</li><li>Unity VR project for a museum exhibition at Fornebu; elected safety representative.</li></ul></div></li>
-          <li class="web"><span class="yr">2009 <span class="to">– 2011</span></span><div class="body"><h3>MilesAhead / Aspiro</h3>
-            <p class="role">Senior Developer</p>
-            <p class="d" lang="no">Utvikling av backend for flere spill, integrasjon mot Microsoft SQL Server, betalingsintegrasjoner og sanntidskommunikasjon.</p>
-            <p class="d" lang="en">Backend development for several games, integration with Microsoft SQL Server, payment integrations and real-time communication.</p></div></li>
-          <li class="med"><span class="yr">2005 <span class="to">– 2009</span></span><div class="body"><h3>Rikshospitalet og Medinnova / Setred</h3>
-            <p class="role" lang="no">Forskningsprogrammerer og programmerer</p><p class="role" lang="en">Research Programmer and Programmer</p>
-            <p class="d" lang="no">Utvidet virkelighet for MR-styrt kirurgi, programvare for autostereoskopiske 3D-skjermer (3D uten briller) og kliniske forsøk.</p>
-            <p class="d" lang="en">Augmented reality for MR-guided surgery, software for autostereoscopic (glasses-free) 3D displays and clinical trials.</p>
-            <a class="video-link" href="https://www.youtube.com/watch?v=zkwq_cQNLU8" target="_blank" rel="noopener"><span lang="no">Se Setred Clariti 3D-skjerm på YouTube ↗</span><span lang="en">Watch the Setred Clariti 3D display on YouTube ↗</span></a></div></li>
-          <li class="med"><span class="yr">2005</span><div class="body"><h3>NTNU</h3>
-            <p class="role" lang="no">Sivilingeniør i datateknikk, visualisering</p><p class="role" lang="en">MSc Computer Science, visualization</p>
-            <p class="d" lang="no">Masteroppgave om utvidet virkelighet for MR-styrt kirurgi.</p>
-            <p class="d" lang="en">Thesis on augmented reality for MR-guided surgery.</p></div></li>
-          <li class="web"><span class="yr">2004</span><div class="body"><h3>Systems in Motion</h3>
-            <p class="role" lang="no">Programmerer – sommerjobb</p><p class="role" lang="en">Programmer – summer job</p>
-            <p class="d" lang="no">Feilretting i Coin3D, et 3D-bibliotek basert på Open Inventor, hovedsakelig med C/C++ på Linux.</p>
-            <p class="d" lang="en">Bug fixes in Coin3D, a 3D graphics library based on Open Inventor, mainly using C/C++ on Linux.</p></div></li>
-        </ol>
-      </div>
-    </div>
-  </section>
   <section id="meg" style="padding-top:0">
     <div class="wrap">
       <div class="me">
