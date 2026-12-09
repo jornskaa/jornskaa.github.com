@@ -179,6 +179,11 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
   .ramp.seis{background:linear-gradient(90deg,#1E46A0 0%,#6E9FE6 30%,#F0F0F0 50%,#E6785A 70%,#C2402F 92%,#FFD95A 100%)}
   .domain h3{font-size:1.6rem;letter-spacing:-.02em;font-weight:700;margin-bottom:.8rem}
   .domain p{color:var(--muted);max-width:30rem}
+  .publications{margin-top:1.8rem;padding:1rem 1.2rem;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+  .publications summary{cursor:pointer;font-weight:700;line-height:1.45}
+  .publications ol{margin:1rem 0 .25rem;padding-left:1.2rem;display:grid;gap:.65rem;max-width:52rem}
+  .publications a{color:var(--seis-blue);font-weight:500}
+  .publications small{display:block;color:var(--muted);font-size:.85rem}
   .tech{border-top:1px solid var(--rule);margin-top:3.5rem;padding-top:2.5rem}
   .tech>h3{font-size:1.6rem;letter-spacing:-.02em}
   .tech-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;margin-top:1.5rem}
@@ -501,8 +506,8 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
             <ul class="highlights" lang="en"><li>Worked on upgrading the medical 3D rendering engine from Direct3D 11 to 12.</li><li>Robustness, test coverage, documentation and traceability; preparation for IEC 62304 Class C.</li><li>AI-assisted development with human approval.</li><li>Product development: software for planned products and market research on the visualization and analysis of medical ultrasound data.</li></ul></div></li>
           <li class="geo"><span class="yr">2011 <span class="to">– 2020</span></span><div class="body"><h3>Kalkulo / Bluware</h3>
             <p class="role">Senior Scientific Programmer</p>
-            <ul class="highlights" lang="no"><li>Brukergrensesnitt for geodata på en 3D-jordklode, inkludert plassering av transekter.</li><li>Kode- og frontendforbedringer i energiprosjekter, noe volumvisualisering.</li><li>3D-visningsprogram for Setred med interaktivt brukergrensesnitt, forhåndsinnstillinger, skjermbilder og lagring, samt strømming, opptak og avspilling av 3D/4D-ultralyd.</li><li>Unity VR-prosjekt for en museumsutstilling på Fornebu; valgt verneombud.</li></ul>
-            <ul class="highlights" lang="en"><li>User interface development for geospatial visualization on a 3D globe, including transect placement.</li><li>Code and frontend improvements in energy-sector projects; some volumetric visualization.</li><li>Medical 3D visualization application for Setred with interactive GUI, presets, screenshots and storage, plus 3D/4D ultrasound streaming, recording and playback.</li><li>Unity VR project for a museum exhibition at Fornebu; elected safety representative.</li></ul></div></li>
+            <ul class="highlights" lang="no"><li>Brukergrensesnitt for geodata på en 3D-jordklode, inkludert plassering av transekter.</li><li>Kode- og frontendforbedringer i energiprosjekter, noe volumvisualisering.</li><li>3D-visningsprogram for Setred med interaktivt brukergrensesnitt, forhåndsinnstillinger, skjermbilder og lagring, samt strømming, opptak og avspilling av 3D/4D-ultralyd.</li><li>Unity VR-prosjekt for en museumsutstilling på Fornebu.</li><li>Valgt verneombud; arrangerte og holdt faglige presentasjoner, og tok sosiale initiativ (en periode uoffisiell «Head of Cake»).</li></ul>
+            <ul class="highlights" lang="en"><li>User interface development for geospatial visualization on a 3D globe, including transect placement.</li><li>Code and frontend improvements in energy-sector projects; some volumetric visualization.</li><li>Medical 3D visualization application for Setred with interactive GUI, presets, screenshots and storage, plus 3D/4D ultrasound streaming, recording and playback.</li><li>Unity VR project for a museum exhibition at Fornebu.</li><li>Elected safety representative; organized and gave technical talks, and contributed to social initiatives, including a stint as unofficial ‘Head of Cake’.</li></ul></div></li>
           <li class="web"><span class="yr">2009 <span class="to">– 2011</span></span><div class="body"><h3>MilesAhead / Aspiro</h3>
             <p class="role">Senior Developer</p>
             <p class="d" lang="no">Frontend- og backendutvikling for ulike spill, inkludert sidespill. Integrasjon mot Microsoft SQL Server, betalingsløsninger og sanntidskommunikasjon.</p>
@@ -537,8 +542,8 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
         <article class="domain">
           <div class="ramp ct" aria-hidden="true"></div>
           <h3 lang="no">Medisinsk teknologi</h3><h3 lang="en">Medical technology</h3>
-          <p lang="no">Algoritmer og programvare for volumvisualisering av CT, MR og ultralyd, blant annet SoftSlice, sanntidsdata fra ultralydskannere og egenutviklet DICOM-leser. Bidro til å utforme og gjennomføre forskningsstudier sammen med klinikere og utvikle programvare for planlagte produkter.</p>
-          <p lang="en">Volume visualization algorithms and software for CT, MRI and ultrasound, including SoftSlice, live data from ultrasound scanners and a DICOM reader built from scratch. Helped design and conduct research studies with clinicians and developed software for planned products.</p>
+          <p lang="no">Algoritmer og programvare for volumvisualisering av CT, MR og ultralyd, blant annet SoftSlice for CT-visning av lungeknuter, sanntidsdata fra ultralydskannere og egenutviklet DICOM-leser. Bidro til å utforme og gjennomføre forskningsstudier sammen med klinikere og utvikle programvare for planlagte produkter.</p>
+          <p lang="en">Volume visualization algorithms and software for CT, MRI and ultrasound, including SoftSlice for CT visualization of pulmonary nodules, live data from ultrasound scanners and a DICOM reader built from scratch. Helped design and conduct research studies with clinicians and developed software for planned products.</p>
         </article>
         <article class="domain">
           <div class="ramp seis" aria-hidden="true"></div>
@@ -553,6 +558,17 @@ if (seasonNames.includes(requestedTheme) || requestedTheme === 'preview' || requ
           <p lang="en">Backend, payment systems, real-time communication and web. Automated builds and tests in Azure, plus some experience with BankID and Buypass.</p>
         </article>
       </div>
+
+      <details class="publications" id="publikasjoner">
+        <summary><span lang="no">Medforfatter på vitenskapelige artikler · 5 utvalgte publikasjoner (2008–2019)</span><span lang="en">Research co-author · 5 selected publications (2008–2019)</span></summary>
+        <ol>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/19143062/" target="_blank" rel="noopener">Improved visualization of artificial pulmonary nodules with a new subvolume rendering technique</a><small>Acta Radiologica, 2008 · SoftSlice</small></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/20652646/" target="_blank" rel="noopener">An autostereoscopic 3D display can improve visualization of 3D models from intracranial MR angiography</a><small>International Journal of Computer Assisted Radiology and Surgery, 2010</small></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/25392054/" target="_blank" rel="noopener">Mitral valve analysis using a novel 3D holographic display: a feasibility study of 3D ultrasound data converted to a holographic screen</a><small>The International Journal of Cardiovascular Imaging, 2015</small></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/25986226/" target="_blank" rel="noopener">Mitral valve analysis adding a virtual semi-transparent annulus plane for detection of prolapsing segments</a><small>Cardiovascular Ultrasound, 2015</small></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/30293779/" target="_blank" rel="noopener">Validation of a holographic display for quantification of mitral annular dynamics by three-dimensional echocardiography</a><small>Journal of the American Society of Echocardiography, 2019</small></li>
+        </ol>
+      </details>
 
       <div class="tech">
         <h3 lang="no">Teknologi og arbeidsmåter</h3><h3 lang="en">Technologies and engineering practices</h3>
