@@ -21,7 +21,7 @@
     --ink:#13212C;
     --muted:#5C6E7A;
     --muted-dark:#93A6B3;
-    --bone:#EFE3C8;      /* bein i CT-overføringsfunksjonen */
+    --bone:#EFE3C8;      /* varm kontrast */
     --seis-red:#C2402F;  /* seismisk positiv amplitude */
     --seis-blue:#2D5DB0; /* seismisk negativ amplitude */
     --rule:#CBD5DB;
@@ -50,11 +50,11 @@
   .langs button{font:500 .9rem var(--f);background:none;border:0;color:var(--muted-dark);cursor:pointer;padding:.25rem .4rem}
   .langs button[aria-pressed="true"]{color:#fff;text-decoration:underline;text-underline-offset:.35em}
 
-  .stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:1rem;min-height:min(88vh,52rem);padding-bottom:3rem}
-  .stage > div:first-child{position:relative;z-index:2}
-  .intro{display:flex;gap:1.3rem;align-items:center;margin:1.8rem 0 2.2rem}
-  .intro .lead{margin:0 !important}
-  .portrait{flex:none;width:clamp(88px,8vw,116px);height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;border:3px solid var(--bone)}
+  .stage{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:clamp(2rem,6vw,5rem);min-height:min(65vh,36rem);padding:3rem 0 4rem}
+  .stage > div{position:relative;z-index:2}
+  .intro{display:grid;justify-items:start;gap:1.6rem}
+  .intro .lead{margin:0}
+  .portrait{width:clamp(120px,16vw,220px);height:auto;aspect-ratio:1/1;border-radius:50%;object-fit:cover;border:3px solid var(--bone);display:block}
   .hello{font-family:'Caveat',cursive;font-size:clamp(1.6rem,2.4vw,2.2rem);color:var(--bone);margin:0 0 .2rem;transform:rotate(-2deg);transform-origin:left}
   .story{max-width:44rem;margin-top:2.4rem;display:grid;gap:1rem;font-size:1.15rem;color:var(--ink)}
   .story em{font-style:italic}
@@ -68,21 +68,7 @@
   .hero h1{font-weight:900;font-size:clamp(3rem,7.2vw,6.6rem);line-height:.88;letter-spacing:-.045em;color:#fff}
   .hero h1 span{display:block}
   .hero h1 .soft{font-weight:400;color:var(--bone)}
-  .hero .lead{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5;max-width:28rem;margin:1.8rem 0 2.2rem;color:#CBD7DE}
-
-  .viewer{position:relative;align-self:stretch;margin:0 calc(-1 * clamp(1.25rem,4vw,3rem)) 0 -6rem;min-height:30rem}
-  .viewer{background:radial-gradient(closest-side at 55% 50%,rgba(239,227,200,.10),rgba(239,227,200,0))}
-  .viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
-  .viewer canvas:active{cursor:grabbing}
-
-  .console{max-width:28rem;background:rgba(22,40,58,.72);border:1px solid #29425A;border-radius:14px;padding:1rem 1rem .9rem;backdrop-filter:blur(6px)}
-  .ctitle{font-size:.88rem;color:#CBD7DE;margin:0 0 .8rem}
-  .seg{display:flex;gap:.3rem;background:#0C1720;border-radius:999px;padding:.25rem;width:max-content}
-  .seg button{font:500 .92rem var(--f);border:0;border-radius:999px;padding:.45rem 1rem;background:none;color:var(--muted-dark);cursor:pointer}
-  .seg button[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
-  .tf{display:block;width:100%;height:96px;margin-top:.9rem;border-radius:8px;cursor:crosshair;touch-action:none}
-  .console .hint{font-size:.85rem;color:var(--muted-dark);margin-top:.55rem;display:flex;justify-content:space-between;gap:1rem}
-  .console .hint button{font:500 .85rem var(--f);background:none;border:0;color:var(--bone);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:.25em;white-space:nowrap}
+  .hero .lead{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5;max-width:28rem;margin:0;color:#CBD7DE}
 
   /* ---------- LYSE SEKSJONER ---------- */
   .light section{padding:clamp(4rem,9vw,7.5rem) 0}
@@ -94,7 +80,6 @@
   h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.02;letter-spacing:-.035em;font-weight:900;max-width:40rem}
   .sub{color:var(--muted);max-width:40rem;margin-top:1rem;font-size:1.1rem}
   .sub strong{color:var(--ink);font-weight:700}
-  .sub.next{margin-top:.7rem;font-size:1rem}
   .facts{list-style:none;padding:0;margin:.9rem 0 .4rem;display:flex;flex-wrap:wrap;gap:.45rem}
   .facts li{font-size:.86rem;font-weight:500;padding:.3rem .7rem;border-radius:6px;background:var(--ink);color:var(--film)}
   .contact .sub strong{color:#fff}
@@ -204,8 +189,9 @@
   }
   @media (max-width:900px){ .me{grid-template-columns:1fr} .deco{display:none} }
   @media (max-width:900px){
-    .stage{grid-template-columns:1fr;min-height:0;padding-bottom:2.5rem}
-    .viewer{order:-1;margin:0 calc(-1 * clamp(1.25rem,4vw,3rem));min-height:0;aspect-ratio:1/1;max-height:70vh}
+    .stage{grid-template-columns:1fr;min-height:0;padding:2rem 0 3rem;gap:2.5rem}
+    .intro{grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:center;gap:1.25rem}
+    .portrait{width:clamp(90px,20vw,160px)}
     .nav a{display:none}
     .langs{border-left:0;margin-left:0;padding-left:0}
     .domains,.craft,.project{grid-template-columns:1fr}
@@ -285,34 +271,14 @@
       <div>
         <p class="hello" lang="no">Hei, jeg heter</p><p class="hello" lang="en">Hi, I'm</p>
         <h1><span>Jørn</span><span>Skaarud</span><span class="soft">Karlsen</span></h1>
-        <div class="intro">
+      </div>
+      <div class="intro">
         <span class="pwrap"><img class="portrait" src="jorn.jpg" width="773" height="773" alt="Portrett av Jørn Skaarud Karlsen"><svg class="hat xmas-only" viewBox="0 0 80 60" aria-hidden="true"><path d="M8 44C14 22 34 6 58 10c6 1 10 8 8 14l-8 4C54 22 48 28 44 38z" fill="#C2402F"/><path d="M4 46c10-8 26-12 40-10 4 1 6 6 3 9-14-2-28 1-40 8-4-1-5-5-3-7z" fill="#F6F1E7"/><circle cx="62" cy="30" r="7" fill="#F6F1E7"/></svg></span>
           <div>
         <p class="lead" lang="no">Programvareutvikler med 20 års erfaring fra medisinsk teknologi, sertifisering, olje og gass og visualisering. Nå med KI som en naturlig del av verktøykassa.</p>
         <p class="lead" lang="en">Software developer with 20 years of experience in medical technology, certification, oil &amp; gas and visualization. Now with AI as a natural part of the toolbox.</p>
           </div>
-        </div>
-
-        <div class="console">
-          <p class="ctitle" lang="no">Prøv selv: 3D-visning av medisinske og geologiske data, beregnet direkte i nettleseren din.</p>
-          <p class="ctitle" lang="en">Try it: 3D visualization of medical and geological data, computed right in your browser.</p>
-          <div class="seg" role="group" aria-label="Datasett">
-            <button type="button" data-ds="0" aria-pressed="true"><span lang="no">Mikro-CT av bein</span><span lang="en">Bone micro-CT</span></button>
-            <button type="button" data-ds="1" aria-pressed="false"><span lang="no">Seismikk</span><span lang="en">Seismic</span></button>
-          </div>
-          <canvas class="tf" id="tf" width="800" height="192" tabindex="0"
-            aria-label="Overføringsfunksjon. Bruk piltastene: venstre og høyre velger punkt, opp og ned endrer synlighet."></canvas>
-          <div class="hint">
-            <span lang="no">Dra punktene for å bestemme hva som vises. Dra i volumet for å rotere.</span>
-            <span lang="en">Drag the points to choose what is shown. Drag the volume to rotate.</span>
-            <button type="button" id="reset"><span lang="no">Nullstill</span><span lang="en">Reset</span></button>
-          </div>
-        </div>
       </div>
-
-      <figure class="viewer" style="margin-top:0;margin-bottom:0">
-        <canvas id="vol" role="img" aria-label="Et volum som raytraces i sanntid i nettleseren"></canvas>
-      </figure>
     </div>
   </div>
 </header>
@@ -385,20 +351,18 @@
     <div class="wrap project">
       <div>
         <h2 lang="no">Det jeg bygger ved siden av jobb</h2><h2 lang="en">What I build alongside work</h2>
-        <p class="sub" lang="no"><strong>En raytracer for enorme 3D-datasett,</strong> bygget på DirectX 12. Den viser alt fra medisinske bilder til seismikk og terreng jevnt og raskt, også når dataene er mange ganger større enn minnet på skjermkortet. Bare de delene du ser på, hentes inn. Resultatene sjekkes automatisk mot fasitbilder.</p>
-        <p class="sub next" lang="no"><strong>Neste steg:</strong> hele jordkloden med detaljerte data, der 3D-volumer kan plasseres hvor som helst.</p>
-        <ul class="facts" lang="no"><li>DirectX 12</li><li>Data langt større enn GPU-minnet</li><li>Automatisk verifisert</li><li>Medisin, seismikk og terreng</li></ul>
-        <p class="sub" lang="en"><strong>A raytracer for enormous 3D datasets,</strong> built on DirectX 12. It shows everything from medical images to seismic and terrain smoothly and quickly, even when the data is many times larger than the graphics card's memory. Only the parts you look at are loaded. Results are checked automatically against reference images.</p>
-        <p class="sub next" lang="en"><strong>Next:</strong> the whole globe with detailed data, where 3D volumes can be placed anywhere.</p>
-        <ul class="facts" lang="en"><li>DirectX 12</li><li>Data far larger than GPU memory</li><li>Automatically verified</li><li>Medicine, seismic and terrain</li></ul>
-        <p class="sub" lang="no"><strong>Et filformat for enorme 3D-data</strong> med effektiv tapsfri komprimering og høy ytelse, og egne kodeker som dekomprimeres direkte på skjermkortet. Data kan krypteres og signeres, strømmes fra disk eller skyen (Azure, Google Cloud og Amazon S3), oppdateres trygt fra flere steder samtidig, ta opp live og inneholde tidsvarierende (4D) volumer. Formatet fungerer også som cache.</p>
-        <p class="sub" lang="en"><strong>A file format for enormous 3D data</strong> with efficient lossless compression and high performance, including its own codecs decoded directly on the graphics card. Data can be encrypted and signed, streamed from disk or the cloud (Azure, Google Cloud and Amazon S3), safely updated by several writers and recorded live, and hold time-varying (4D) volumes. The format also works as a cache.</p>
+        <p class="sub" lang="no"><strong>Et utvidbart lagringsformat for store romlige datasett.</strong> Det startet med volumdata som CT, MR og seismikk. Nå utvikler og prøver jeg ut utvidelser for gaussiske splats, LiDAR og andre punktskyer, avstandsfelt (SDF) og strømming av store trekantnett.</p>
+        <p class="sub" lang="en"><strong>An extensible storage format for large spatial datasets.</strong> It started with volumetric data such as CT, MRI and seismic. I am now developing and prototyping extensions for Gaussian splats, LiDAR and other point clouds, signed distance fields (SDFs), and streamed triangle meshes.</p>
+        <ul class="facts" lang="no"><li>3D- og 4D-volumer</li><li>Gaussian splats</li><li>LiDAR og punktskyer</li><li>Avstandsfelt</li><li>Strømmede trekantnett</li></ul>
+        <ul class="facts" lang="en"><li>3D and 4D volumes</li><li>Gaussian splats</li><li>LiDAR and point clouds</li><li>Distance fields</li><li>Streamed meshes</li></ul>
+        <p class="sub" lang="no">Datatypene bygger på et felles lag for komprimering, integritetskontroll, versjonering, kryptering og strømming fra disk eller skyen. Jeg bruker formatet til å visualisere data direkte fra lagring, der bare det som trengs, hentes inn. Målet er å kunne kombinere ulike datatyper i én scene, også når dataene er større enn GPU-minnet.</p>
+        <p class="sub" lang="en">The data types build on a shared layer for compression, integrity checks, versioning, encryption and streaming from disk or the cloud. I use the format to visualize data directly from storage, loading only what is needed. The goal is to combine different data types in a single scene, even when the data exceeds GPU memory.</p>
         <p class="sub" lang="no"><strong>Et verktøy for regulert programvareutvikling</strong> som holder krav, risikoer og tester samlet, slik at det blir enklere å vise hva som er testet og godkjent.</p>
         <p class="sub" lang="en"><strong>A tool for regulated software development</strong> that keeps requirements, risks and tests together, so it is easier to show what has been tested and approved.</p>
       </div>
       <figure class="pipe-wrap">
       <svg class="pipe" viewBox="0 20 640 190" role="img" aria-labelledby="pipeT">
-        <title id="pipeT">Dataflyt: lagring med komprimering og kryptering, videre til cache, og til slutt raytracing på GPU</title>
+        <title id="pipeT">Dataflyt: komprimert og kryptert lagring, cache og visualisering på GPU</title>
         <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5C6E7A"/></marker></defs>
         <g transform="translate(20,40)">
           <rect width="170" height="150" rx="12" fill="#13212C"/>
@@ -420,15 +384,17 @@
         <path d="M395 115H441" stroke="#5C6E7A" stroke-width="2" marker-end="url(#ar)"/>
         <g transform="translate(450,40)">
           <rect width="170" height="150" rx="12" fill="#0F1D27"/>
-          <circle cx="98" cy="58" r="38" fill="none" stroke="#EFE3C8" stroke-width="2" opacity=".35"/>
-          <circle cx="98" cy="58" r="24" fill="#EFE3C8" opacity=".9"/>
-          <path d="M14 30L76 50M14 58L74 58M14 86L76 66" stroke="#EFE3C8" stroke-width="1.5" opacity=".6"/>
+          <g transform="translate(85,52)" stroke="#EFE3C8" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M0-34 42-13 0 8-42-13Z" fill="#2D5DB0"/>
+            <path d="M-42-13 0 8 0 51-42 30Z" fill="#29425A"/>
+            <path d="M0 8 42-13 42 30 0 51Z" fill="#93A6B3"/>
+          </g>
           <text x="18" y="124" fill="#EDF1F3" font-size="15" font-weight="700">GPU</text>
-          <text x="18" y="141" fill="#93A6B3" font-size="12">raytracing</text>
+          <text x="18" y="141" fill="#93A6B3" font-size="12" lang="no">visualisering</text><text x="18" y="141" fill="#93A6B3" font-size="12" lang="en">visualization</text>
         </g>
 
       </svg>
-      <p class="pipe-cap" lang="no">Bare blokkene som strålene treffer, hentes inn – derfor kan volumet være større enn minnet.</p><p class="pipe-cap" lang="en">Only the bricks the rays hit are loaded – so the volume can be larger than memory.</p>
+      <p class="pipe-cap" lang="no">Data hentes inn i blokker etter behov, uten at hele datasettet må ligge i minnet.</p><p class="pipe-cap" lang="en">Data is loaded in blocks as needed, without keeping the entire dataset in memory.</p>
       </figure>
     </div>
   </section>
@@ -548,7 +514,7 @@
       <span class="mail">jornskaa@gmail.com</span>
       <a class="btn ghost" href="https://www.linkedin.com/in/j%C3%B8rn-skaarud-karlsen/" rel="me noopener" target="_blank">LinkedIn</a>
     </div>
-    <footer><span>© 2026 Jørn Skaarud Karlsen<span class="xmas-only" lang="no"> · God jul!</span><span class="xmas-only" lang="en"> · Merry Christmas!</span></span><span lang="no">Volumet øverst er raytracet i nettleseren din.</span><span lang="en">The volume at the top is raytraced in your browser.</span></footer>
+    <footer><span>© 2026 Jørn Skaarud Karlsen<span class="xmas-only" lang="no"> · God jul!</span><span class="xmas-only" lang="en"> · Merry Christmas!</span></span></footer>
   </div>
 </section>
 
@@ -561,234 +527,6 @@ const setLang = l => {
 };
 document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
 try { const s = localStorage.getItem('lang'); if (s) setLang(s); else if (!/^(nb|nn|no)/i.test(navigator.language)) setLang('en'); } catch {}
-
-/* ---------- overføringsfunksjoner: tetthet x, opasitet a, farge c ---------- */
-const PRESETS = [
-  [ {x:0.00,a:0.00,c:[60,30,30]}, {x:0.24,a:0.00,c:[190,70,60]}, {x:0.27,a:0.035,c:[200,80,66]},
-    {x:0.40,a:0.00,c:[220,140,110]}, {x:0.66,a:0.00,c:[236,214,180]}, {x:0.71,a:0.95,c:[240,226,198]},
-    {x:1.00,a:1.00,c:[255,250,240]} ],
-  [ {x:0.00,a:1.00,c:[24,52,130]}, {x:0.30,a:1.00,c:[120,160,220]}, {x:0.50,a:1.00,c:[236,236,232]},
-    {x:0.70,a:1.00,c:[222,128,100]}, {x:0.92,a:1.00,c:[170,40,34]}, {x:1.00,a:1.00,c:[255,214,80]} ]
-];
-const clone = p => p.map(q => ({...q, c:[...q.c]}));
-let ds = 0;
-const pts = PRESETS.map(clone);
-
-function buildLUT(p) {
-  const lut = new Uint8Array(256 * 4);
-  for (let i = 0; i < 256; i++) {
-    const x = i / 255; let k = 0;
-    while (k < p.length - 2 && x > p[k + 1].x) k++;
-    const A = p[k], B = p[k + 1], t = Math.min(1, Math.max(0, (x - A.x) / Math.max(1e-5, B.x - A.x)));
-    for (let j = 0; j < 3; j++) lut[i * 4 + j] = A.c[j] + (B.c[j] - A.c[j]) * t;
-    lut[i * 4 + 3] = 255 * (A.a + (B.a - A.a) * t);
-  }
-  return lut;
-}
-
-/* ---------- WebGL-raymarcher ---------- */
-const vol = document.getElementById('vol');
-const gl = vol.getContext('webgl', {premultipliedAlpha:true, antialias:false});
-let redraw = () => {}, uploadLUT = () => {};
-if (gl) {
-  const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}';
-  const FS = `precision highp float;
-  uniform vec2 R; uniform float A, E, M; uniform sampler2D T;
-  float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
-  float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-    return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
-               mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
-  float fbm(vec3 p){return .55*n(p)+.3*n(p*2.03+7.)+.15*n(p*4.11+3.);}
-  float ridge(vec3 p){return 1.-abs(2.*n(p)-1.);}
-  // Mikro-CT av en beinkjerne: trabekulært beinvev (tynne plater og staver) med marg imellom
-  float bone(vec3 p){
-    float r=length(p.xz);
-    if(r>.6||abs(p.y)>.72) return -1.;
-    float f=.62*ridge(p*4.6)+.38*ridge(p*9.3+3.1);
-    float d=.25+.75*smoothstep(.62,.92,f);
-    return d;}
-  // Seismisk kube: refleksjonslag med varierende amplitude, en forkastning og en gasslinse
-  float seis(vec3 p){
-    vec3 b=abs(p); if(max(b.x,max(b.y,b.z))>.6) return -1.;
-    if(p.x>-.02&&p.z>-.02&&p.y>.1) return -1.;
-    float side=step(.05,dot(p,normalize(vec3(1.,.2,.5))));
-    float y=p.y+.09*fbm(p*vec3(1.3,0.,1.3)+2.)+.07*p.x-side*.06;
-    float a=.5*sin(y*68.)+.32*sin(y*37.+1.3)+.18*sin(y*121.+.7);
-    a*=.25+.75*n(vec3(p.x*2.2,y*11.,p.z*2.2));
-    float d=.5+.5*clamp(a*1.25,-1.,1.);
-    float g=length((p-vec3(-.28,.02,-.25))*vec3(1.9,13.,1.9));
-    d=mix(d,1.,1.-smoothstep(.55,1.,g));
-    return d;}
-  float dens(vec3 p){return M<.5?bone(p):seis(p);}
-  void main(){
-    vec2 uv=(gl_FragCoord.xy*2.-R)/min(R.x,R.y);
-    float ca=cos(A),sa=sin(A),ce=cos(E),se=sin(E);
-    mat3 Ry=mat3(ca,0,-sa,0,1,0,sa,0,ca), Rx=mat3(1,0,0,0,ce,se,0,-se,ce);
-    mat3 Rm=Ry*Rx;
-    vec3 ro=Rm*vec3(0,0,2.6), rd=Rm*normalize(vec3(uv*.5,-1.));
-    float b=dot(ro,rd), c=dot(ro,ro)-1.05, disc=b*b-c;
-    if(disc<0.){gl_FragColor=vec4(0);return;}
-    float t0=-b-sqrt(disc), t1=-b+sqrt(disc);
-    float st=M<.5?.007:.006;
-    float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*st; // stabil, jevn jitter
-    bool hit=false;
-    vec3 L=normalize(Rm*vec3(.45,.75,.5));
-    vec4 acc=vec4(0);
-    float first=-1.;
-    for(int i=0;i<340;i++){
-      float t=t0+j+float(i)*st; if(t>t1) break;
-      vec3 p=ro+rd*t; float d=dens(p); if(d<0.) continue;
-      vec4 s=texture2D(T,vec2(d,.5));
-      if(s.a<.003) continue;
-      if(!hit && s.a>.5){                       // første faste treff: finn overflaten nøyaktig
-        hit=true; float lo=t-st, hi=t;
-        for(int k=0;k<7;k++){ float m=.5*(lo+hi); float dm=dens(ro+rd*m);
-          float am=dm<0.?0.:texture2D(T,vec2(dm,.5)).a; if(am>.5) hi=m; else lo=m; }
-        t=hi; p=ro+rd*t; d=max(dens(p),0.); s=texture2D(T,vec2(d,.5)); s.a=1.;
-      }
-      if(first<0.) first=t;
-      float lit=1.;
-      if(M<.5){
-        float e=.012;
-        vec3 g=vec3(dens(p+vec3(e,0,0))-dens(p-vec3(e,0,0)),
-                    dens(p+vec3(0,e,0))-dens(p-vec3(0,e,0)),
-                    dens(p+vec3(0,0,e))-dens(p-vec3(0,0,e)));
-        float gm=length(g);
-        if(gm>1e-4){
-          vec3 N=-g/gm; if(dot(N,rd)>0.) N=-N;
-          float dif=max(dot(N,L),0.), rim=pow(1.-abs(dot(N,-rd)),3.);
-          float spec=pow(max(dot(reflect(-L,N),-rd),0.),24.);
-          lit=.28+.85*dif+.35*spec+.25*rim;
-        }
-        lit*=exp(-1.1*(t-first));               // dybdedemping gir romfølelse
-      } else {
-        vec3 q=abs(p)/.6;                         // flat skyggelegging per side av kuben
-        float side2=q.x>q.y&&q.x>q.z?.86:(q.y>q.z?1.:.72);
-        lit=side2;
-      }
-      float a=1.-pow(1.-s.a,st/.01);
-      acc.rgb+=(1.-acc.a)*a*s.rgb*lit; acc.a+=(1.-acc.a)*a;
-      if(acc.a>.98) break;}
-    gl_FragColor=acc;}`;
-  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
-    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
-  const pr = gl.createProgram();
-  gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
-  gl.linkProgram(pr);
-  if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
-    gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    uploadLUT = () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, buildLUT(pts[ds]));
-    const U = n => gl.getUniformLocation(pr, n);
-    const uR = U('R'), uA = U('A'), uE = U('E'), uM = U('M');
-    gl.uniform1i(U('T'), 0);
-
-    let scale = 0.8;
-    const resize = () => {
-      const r = vol.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-      vol.width = Math.max(64, Math.round(r.width * dpr * scale));
-      vol.height = Math.max(64, Math.round(r.height * dpr * scale));
-    };
-    let az = 0.6, el = -0.35, dirty = true;
-    redraw = () => { dirty = true; };
-    new ResizeObserver(() => { resize(); dirty = true; }).observe(vol);
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const draw = () => {
-      gl.viewport(0, 0, vol.width, vol.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(uR, vol.width, vol.height); gl.uniform1f(uA, az); gl.uniform1f(uE, el); gl.uniform1f(uM, ds);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    };
-    let drag = null;
-    vol.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY}; vol.setPointerCapture(e.pointerId); });
-    vol.addEventListener('pointermove', e => { if (!drag) return;
-      az -= (e.clientX - drag.x) * 0.01; el = Math.max(-1.2, Math.min(1.2, el - (e.clientY - drag.y) * 0.01));
-      drag = {x:e.clientX, y:e.clientY}; dirty = true; });
-    const end = () => drag = null;
-    vol.addEventListener('pointerup', end); vol.addEventListener('pointercancel', end);
-
-    let visible = true;
-    new IntersectionObserver(es => visible = es[0].isIntersecting).observe(vol);
-    let last = performance.now(), slow = 0;
-    const loop = now => {
-      const dt = now - last; last = now;
-      if (visible) {
-        if (!still && !drag) { az += dt * 0.00012; dirty = true; }
-        if (dirty) {
-          draw(); dirty = false;
-          if (dt > 45 && ++slow > 20 && scale > 0.45) { scale -= 0.1; slow = 0; resize(); }
-        }
-      }
-      requestAnimationFrame(loop);
-    };
-    resize(); uploadLUT(); requestAnimationFrame(loop);
-  }
-}
-
-/* ---------- editor for overføringsfunksjonen ---------- */
-const tf = document.getElementById('tf'), cx = tf.getContext('2d');
-let sel = -1, grab = -1;
-const PAD = 14;
-const toPx = p => [PAD + p.x * (tf.width - 2 * PAD), tf.height - PAD - 10 - p.a * (tf.height - 2 * PAD - 22)];
-function drawTF() {
-  const W = tf.width, H = tf.height, P = pts[ds], lut = buildLUT(P);
-  cx.clearRect(0, 0, W, H);
-  cx.fillStyle = '#0C1720'; cx.fillRect(0, 0, W, H);
-  for (let i = 0; i < W - 2 * PAD; i++) {
-    const k = Math.round(i / (W - 2 * PAD) * 255) * 4;
-    cx.fillStyle = `rgb(${lut[k]},${lut[k+1]},${lut[k+2]})`; cx.fillRect(PAD + i, H - 16, 1.5, 8);
-  }
-  const base = H - PAD - 10;
-  cx.beginPath(); cx.moveTo(toPx(P[0])[0], base);
-  P.forEach(p => { const [x, y] = toPx(p); cx.lineTo(x, y); });
-  cx.lineTo(toPx(P[P.length - 1])[0], base); cx.closePath();
-  const gr = cx.createLinearGradient(PAD, 0, W - PAD, 0);
-  P.forEach(p => gr.addColorStop(p.x, `rgba(${p.c[0]},${p.c[1]},${p.c[2]},.38)`));
-  cx.fillStyle = gr; cx.fill();
-  cx.beginPath(); P.forEach((p, i) => { const [x, y] = toPx(p); i ? cx.lineTo(x, y) : cx.moveTo(x, y); });
-  cx.strokeStyle = '#E6EDF1'; cx.lineWidth = 2.5; cx.stroke();
-  P.forEach((p, i) => { const [x, y] = toPx(p);
-    cx.beginPath(); cx.arc(x, y, i === sel ? 11 : 8, 0, Math.PI * 2);
-    cx.fillStyle = `rgb(${p.c.join(',')})`; cx.fill();
-    cx.lineWidth = i === sel ? 4 : 2.5; cx.strokeStyle = i === sel ? '#fff' : '#0C1720'; cx.stroke(); });
-}
-const update = () => { drawTF(); uploadLUT(); redraw(); };
-const pos = e => { const r = tf.getBoundingClientRect(); return [(e.clientX - r.left) * tf.width / r.width, (e.clientY - r.top) * tf.height / r.height]; };
-tf.addEventListener('pointerdown', e => {
-  const [mx, my] = pos(e); let best = -1, bd = 1e9;
-  pts[ds].forEach((p, i) => { const [x, y] = toPx(p), d = Math.hypot(x - mx, y - my); if (d < bd) { bd = d; best = i; } });
-  if (bd < 48) { grab = sel = best; tf.setPointerCapture(e.pointerId); drawTF(); }
-});
-tf.addEventListener('pointermove', e => {
-  if (grab < 0) return; const [mx, my] = pos(e), P = pts[ds], p = P[grab];
-  if (grab > 0 && grab < P.length - 1) p.x = Math.min(P[grab + 1].x - 0.01, Math.max(P[grab - 1].x + 0.01, (mx - PAD) / (tf.width - 2 * PAD)));
-  p.a = Math.min(1, Math.max(0, (tf.height - PAD - 10 - my) / (tf.height - 2 * PAD - 22)));
-  update();
-});
-const release = () => grab = -1;
-tf.addEventListener('pointerup', release); tf.addEventListener('pointercancel', release);
-tf.addEventListener('focus', () => { if (sel < 0) { sel = 0; drawTF(); } });
-tf.addEventListener('blur', () => { sel = -1; drawTF(); });
-tf.addEventListener('keydown', e => {
-  const P = pts[ds]; if (sel < 0) sel = 0;
-  if (e.key === 'ArrowLeft') sel = Math.max(0, sel - 1);
-  else if (e.key === 'ArrowRight') sel = Math.min(P.length - 1, sel + 1);
-  else if (e.key === 'ArrowUp') P[sel].a = Math.min(1, P[sel].a + 0.05);
-  else if (e.key === 'ArrowDown') P[sel].a = Math.max(0, P[sel].a - 0.05);
-  else return;
-  e.preventDefault(); update();
-});
-document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
-  ds = +b.dataset.ds; sel = -1;
-  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  update();
-}));
-document.getElementById('reset').addEventListener('click', () => { pts[ds] = clone(PRESETS[ds]); update(); });
-drawTF();
 
 /* ---------- sesong, snø og parallakse ---------- */
 (() => {
